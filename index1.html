@@ -1,0 +1,2632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naukri — Find the right job. Build your presence. Connect with the right people.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-muted: #f1f5f9;
+      --navy: #0f172a;
+      --navy-soft: #1e293b;
+      --text-muted: #475569;
+      --text-light: #64748b;
+
+      --blue: #2563eb;
+      --blue-hover: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
+
+      --indigo: #4f46e5;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --green-border: #a7f3d0;
+
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --red-border: #fecaca;
+
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --purple-border: #ddd6fe;
+
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --radius-lg: 20px;
+      --radius: 14px;
+      --radius-sm: 10px;
+
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 2px 8px -2px rgba(15, 23, 42, 0.06), 0 1px 3px -1px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 12px 28px -6px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 24px 48px -12px rgba(15, 23, 42, 0.18);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-subtle);
+      background-image: radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.04) 0px, transparent 50%),
+                        radial-gradient(at 100% 0%, rgba(79, 70, 229, 0.04) 0px, transparent 50%);
+      color: var(--navy);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+
+    h1, h2, h3, .brand-name {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      letter-spacing: -0.025em;
+    }
+
+    a { color: var(--blue); text-decoration: none; transition: color 0.15s; }
+    a:hover { color: var(--blue-hover); }
+    button { font-family: inherit; cursor: pointer; }
+
+    /* Prototype Banner */
+    .proto-bar {
+      background: linear-gradient(90deg, #0f172a, #1e293b);
+      color: #cbd5e1;
+      font-size: 0.74rem;
+      padding: 0.45rem 1rem;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .proto-bar strong { color: #fff; font-weight: 600; }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+    }
+    .nav-wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0.72rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--blue), var(--indigo));
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+    .brand-name { font-weight: 800; font-size: 1.12rem; color: var(--navy); line-height: 1.1; }
+    .brand-tag { font-size: 0.68rem; color: var(--text-light); display: block; font-weight: 500; margin-top: 1px; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      background: var(--bg-subtle);
+      padding: 0.28rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 0.45rem 0.82rem;
+      border-radius: 9px;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.18s var(--ease);
+    }
+    .nav-item:hover { color: var(--navy); background: rgba(255, 255, 255, 0.7); }
+    .nav-item.active {
+      background: var(--bg);
+      color: var(--blue);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .pill-count {
+      background: var(--blue);
+      color: #fff;
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 0.08rem 0.42rem;
+      border-radius: 999px;
+      line-height: 1.2;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-shrink: 0;
+    }
+    .persona-select {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--navy);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.46rem 0.75rem;
+      border-radius: 10px;
+      outline: none;
+      box-shadow: var(--shadow-xs);
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .persona-select:hover, .persona-select:focus { border-color: var(--blue); }
+
+    .icon-btn {
+      position: relative;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      color: var(--navy-soft);
+      box-shadow: var(--shadow-xs);
+      transition: all 0.15s;
+    }
+    .icon-btn:hover { background: var(--bg-subtle); border-color: var(--border-strong); }
+    .notif-dot {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background: var(--red);
+      color: #fff;
+      font-size: 0.64rem;
+      font-weight: 700;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      padding: 0 4px;
+      border: 2px solid #fff;
+    }
+
+    /* Main Container */
+    .main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.75rem 1.5rem 4rem;
+    }
+    .page { display: none; animation: fadeUp 0.25s var(--ease); }
+    .page.active { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Common UI */
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-hover {
+      transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), border-color 0.22s var(--ease);
+    }
+    .card-hover:hover {
+      border-color: var(--blue-border);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1.1rem;
+      flex-wrap: wrap;
+    }
+    .section-title { font-size: 1.18rem; font-weight: 700; color: var(--navy); }
+    .section-sub { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.15rem; }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.6rem 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      transition: all 0.18s var(--ease);
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(180deg, #1d4ed8 0%, #1e40af 100%);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.32);
+    }
+    .btn-primary:disabled { background: #94a3b8; box-shadow: none; cursor: not-allowed; }
+    .btn-soft { background: var(--blue-soft); color: var(--blue); border: 1px solid transparent; }
+    .btn-soft:hover { background: #dbeafe; border-color: var(--blue-border); }
+    .btn-outline { background: var(--bg); color: var(--navy); border: 1px solid var(--border); box-shadow: var(--shadow-xs); }
+    .btn-outline:hover { background: var(--bg-subtle); border-color: var(--border-strong); }
+    .btn-sm { padding: 0.42rem 0.8rem; font-size: 0.78rem; border-radius: 8px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.73rem;
+      font-weight: 600;
+      padding: 0.25rem 0.62rem;
+      border-radius: 999px;
+      background: var(--bg-muted);
+      color: var(--text-muted);
+      border: 1px solid transparent;
+    }
+    .badge-blue { background: var(--blue-soft); color: var(--blue); border-color: var(--blue-border); }
+    .badge-green { background: var(--green-soft); color: var(--green); border-color: var(--green-border); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+    .badge-red { background: var(--red-soft); color: var(--red); border-color: var(--red-border); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); border-color: var(--purple-border); }
+
+    .input, .select, .textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--navy);
+      border-radius: 10px;
+      padding: 0.64rem 0.88rem;
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    /* Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.05rem; }
+    .layout-sidebar { display: grid; grid-template-columns: 1fr 340px; gap: 1.5rem; align-items: start; }
+    .layout-filters { display: grid; grid-template-columns: 275px 1fr; gap: 1.5rem; align-items: start; }
+
+    /* Hero Search (Homepage) */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 60%, #eff6ff 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+    .hero h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--navy);
+      max-width: 680px;
+    }
+    .hero p { color: var(--text-muted); font-size: 0.96rem; margin-top: 0.55rem; max-width: 640px; }
+
+    .visibility-widget {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.05rem 1.2rem;
+      min-width: 270px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .search-bar {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 2fr 1.25fr auto;
+      gap: 0.65rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.6rem;
+      border-radius: 15px;
+      box-shadow: var(--shadow-md);
+    }
+    .search-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-input-wrap svg {
+      position: absolute;
+      left: 0.85rem;
+      color: var(--text-light);
+      pointer-events: none;
+    }
+    .search-input-wrap .input {
+      padding-left: 2.35rem;
+      border-color: transparent;
+      background: var(--bg-subtle);
+    }
+    .search-input-wrap .input:focus {
+      background: var(--bg);
+      border-color: var(--blue);
+    }
+
+    /* Job Card */
+    .job-card { display: flex; flex-direction: column; gap: 0.85rem; }
+    .job-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.85rem; }
+    .company-mark {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      color: #fff;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+      box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.14);
+    }
+    .job-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.04rem; font-weight: 700; color: var(--navy); cursor: pointer; transition: color 0.15s; }
+    .job-title:hover { color: var(--blue); }
+    .job-meta { font-size: 0.82rem; color: var(--text-muted); margin-top: 0.18rem; }
+
+    .match-box {
+      background: linear-gradient(to right, var(--blue-soft), #f5f8ff);
+      border: 1px solid var(--blue-border);
+      border-radius: 10px;
+      padding: 0.6rem 0.8rem;
+      font-size: 0.79rem;
+      color: var(--navy-soft);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+    .match-score-pill {
+      background: var(--blue);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.7rem;
+      padding: 0.14rem 0.45rem;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      height: 8px;
+      background: var(--bg-muted);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue), var(--indigo));
+      border-radius: 999px;
+      transition: width 0.35s var(--ease);
+    }
+
+    /* Messages */
+    .msg-shell {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      min-height: 560px;
+      box-shadow: var(--shadow-sm);
+    }
+    .msg-threads { border-right: 1px solid var(--border); background: var(--bg-subtle); }
+    .thread-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.95rem 1.05rem;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      background: transparent;
+      transition: background 0.15s;
+    }
+    .thread-btn:hover { background: var(--bg-muted); }
+    .thread-btn.active {
+      background: var(--bg);
+      border-left: 3px solid var(--blue);
+      box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.05);
+    }
+
+    .msg-pane { display: flex; flex-direction: column; height: 560px; }
+    .msg-header {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      background: var(--bg);
+    }
+    .msg-body {
+      flex: 1;
+      padding: 1.25rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      background: #f8fafc;
+    }
+    .bubble {
+      max-width: 74%;
+      padding: 0.78rem 1rem;
+      border-radius: 16px;
+      font-size: 0.87rem;
+      line-height: 1.5;
+      box-shadow: var(--shadow-xs);
+    }
+    .bubble.them {
+      align-self: flex-start;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+    }
+    .bubble.me {
+      align-self: flex-end;
+      background: linear-gradient(135deg, var(--blue), var(--indigo));
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    .bubble-time { font-size: 0.68rem; opacity: 0.72; display: block; margin-top: 0.3rem; }
+
+    /* Tracker Pipeline */
+    .stage-pills {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-top: 0.85rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--border);
+    }
+    .stage-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.38rem 0.78rem;
+      border-radius: 999px;
+      transition: all 0.15s;
+    }
+    .stage-btn:hover { border-color: var(--blue-border); color: var(--navy); }
+    .stage-btn.passed {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border-color: var(--blue-border);
+    }
+    .stage-btn.current {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+    }
+
+    /* Metric Card */
+    .metric-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.3rem;
+      box-shadow: var(--shadow-xs);
+    }
+    .metric-label { font-size: 0.78rem; font-weight: 600; color: var(--text-light); }
+    .metric-val { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.65rem; font-weight: 800; margin-top: 0.25rem; display: block; }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 120;
+      padding: 1rem;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 1.65rem;
+      box-shadow: var(--shadow-lg);
+      animation: fadeUp 0.2s var(--ease);
+    }
+
+    .toast-wrap {
+      position: fixed;
+      bottom: 1.35rem;
+      right: 1.35rem;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .toast {
+      background: var(--navy);
+      color: #fff;
+      padding: 0.8rem 1.15rem;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      max-width: 360px;
+      animation: fadeUp 0.2s var(--ease);
+    }
+
+    .not-provided {
+      color: var(--text-light);
+      font-style: italic;
+    }
+
+    @media (max-width: 1024px) {
+      .layout-sidebar, .layout-filters, .msg-shell { grid-template-columns: 1fr; }
+      .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .msg-threads { max-height: 220px; overflow-y: auto; border-right: none; border-bottom: 1px solid var(--border); }
+    }
+    @media (max-width: 680px) {
+      .search-bar, .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .hero { padding: 1.4rem; }
+      .hero h1 { font-size: 1.45rem; }
+      .persona-select { display: none; }
+      .nav-wrap { padding: 0.65rem 1rem; }
+      .main { padding: 1.25rem 1rem 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Honest Prototype Indicator -->
+  <div class="proto-bar">
+    <strong>Interactive Front-End Prototype</strong> — Simulated sample data for product demonstration. No live recruiters, real personal data, or backend applications are connected.
+  </div>
+
+  <!-- Global Navigation -->
+  <header class="navbar">
+    <div class="nav-wrap">
+      <div class="brand" onclick="navigate('home')">
+        <div class="brand-mark">N</div>
+        <div>
+          <span class="brand-name">Naukri</span>
+          <span class="brand-tag">Jobs • Presence • Connections</span>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <button class="nav-item active" data-page="home" onclick="navigate('home')">Home</button>
+        <button class="nav-item" data-page="jobs" onclick="navigate('jobs')">Jobs</button>
+        <button class="nav-item" data-page="feed" onclick="navigate('feed')">Feed</button>
+        <button class="nav-item" data-page="tracker" onclick="navigate('tracker')">
+          Tracker <span class="pill-count" id="nav-tracker-count">2</span>
+        </button>
+        <button class="nav-item" data-page="messages" onclick="navigate('messages')">
+          Messages <span class="pill-count" id="nav-msg-count">3</span>
+        </button>
+        <button class="nav-item" data-page="dashboard" onclick="navigate('dashboard')">Dashboard</button>
+        <button class="nav-item" data-page="profile" onclick="navigate('profile')">Profile</button>
+      </nav>
+
+      <div class="nav-right">
+        <select class="persona-select" id="persona-select" onchange="changePersona(this.value)" title="Adapt experience for user type">
+          <option value="active">Goal: Active Job Seeker</option>
+          <option value="student">Goal: Student / Early Career</option>
+          <option value="experienced">Goal: Experienced Pro</option>
+        </select>
+        <button class="icon-btn" onclick="navigate('settings')" title="Notifications & Settings">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="notif-dot" id="nav-notif-count">3</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- 1. HOMEPAGE -->
+    <section id="page-home" class="page active">
+      <div class="hero">
+        <div class="hero-top">
+          <div>
+            <span class="badge badge-blue" id="home-persona-badge" style="margin-bottom:0.65rem;">Tailored for Active Job Seekers</span>
+            <h1>Find the right job. Build your professional presence. Connect with the right people.</h1>
+            <p id="home-persona-sub">Transparent roles with verified recruiters, clear match explanations, and zero repetitive screening forms.</p>
+          </div>
+          <div class="visibility-widget">
+            <div style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:700; margin-bottom:0.45rem;">
+              <span>Profile Visibility</span>
+              <span id="home-completeness-pct" style="color:var(--blue);">85%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="home-completeness-bar" style="width:85%;"></div></div>
+            <div style="font-size:0.77rem; color:var(--text-muted); margin-top:0.55rem;">
+              <strong id="home-views-count" style="color:var(--navy);">34</strong> recruiter views this week • <a href="javascript:void(0)" onclick="navigate('profile')" style="font-weight:600;">Boost profile →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="search-bar">
+          <div class="search-input-wrap">
+            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="home-search-q" class="input" placeholder="Job title, skills, or company (e.g., Frontend, React, FinStack)" onkeydown="if(event.key==='Enter') runHomeSearch()">
+          </div>
+          <div class="search-input-wrap">
+            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <input type="text" id="home-search-loc" class="input" placeholder="Location or Remote (e.g., Bengaluru, Remote)" onkeydown="if(event.key==='Enter') runHomeSearch()">
+          </div>
+          <button class="btn btn-primary" style="padding:0.68rem 1.35rem;" onclick="runHomeSearch()">Search Jobs</button>
+        </div>
+      </div>
+
+      <div class="layout-sidebar">
+        <div style="display:flex; flex-direction:column; gap:1.75rem;">
+          <!-- Recommended Jobs -->
+          <div>
+            <div class="section-head">
+              <div>
+                <h2 class="section-title">Recommended for Your Profile</h2>
+                <p class="section-sub">Matched using your skills, work-mode preference, and career stage</p>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="navigate('jobs')">Explore all jobs →</button>
+            </div>
+            <div class="grid-2" id="home-recommended-jobs"></div>
+          </div>
+
+          <!-- Companies Hiring Now -->
+          <div>
+            <div class="section-head">
+              <div>
+                <h2 class="section-title">Companies Hiring Now</h2>
+                <p class="section-sub">Inspect team culture, verified recruiters, and open roles before applying</p>
+              </div>
+            </div>
+            <div class="grid-2" id="home-companies"></div>
+          </div>
+
+          <!-- Professional Feed Preview -->
+          <div>
+            <div class="section-head">
+              <div>
+                <h2 class="section-title">Professional Updates &amp; Career Advice</h2>
+                <p class="section-sub">Focused insights from hiring managers, engineers, and peers—no clutter</p>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="navigate('feed')">Open Feed →</button>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:0.95rem;" id="home-feed-preview"></div>
+          </div>
+        </div>
+
+        <!-- Home Right Column -->
+        <aside style="display:flex; flex-direction:column; gap:1.1rem;">
+          <!-- Application & Recruiter Summary -->
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem;">
+              <strong style="font-size:0.95rem;">Application Progress</strong>
+              <button class="btn btn-soft btn-sm" onclick="navigate('tracker')">Tracker</button>
+            </div>
+            <div id="home-tracker-summary" style="display:flex; flex-direction:column; gap:0.7rem;"></div>
+          </div>
+
+          <!-- Trending Skills -->
+          <div class="card">
+            <strong style="font-size:0.95rem; display:block; margin-bottom:0.75rem;">Trending Skills &amp; Roles</strong>
+            <div style="display:flex; flex-wrap:wrap; gap:0.45rem;" id="home-trending-skills"></div>
+          </div>
+
+          <!-- Weekly Digest Preview -->
+          <div class="card" style="background:linear-gradient(145deg, var(--blue-soft), #eef2ff); border-color:var(--blue-border);">
+            <strong style="font-size:0.95rem; display:block; margin-bottom:0.4rem;">📬 Your Weekly Career Digest</strong>
+            <p style="font-size:0.81rem; color:var(--text-muted); margin-bottom:0.85rem;">
+              2 new matching roles, 1 recruiter message waiting, and 1 upcoming interview reminder.
+            </p>
+            <button class="btn btn-primary btn-sm" style="width:100%;" onclick="navigate('dashboard')">Open Career Dashboard</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. JOB SEARCH & RESULTS -->
+    <section id="page-jobs" class="page">
+      <div class="section-head">
+        <div>
+          <h1 style="font-size:1.5rem; font-weight:800;">Job Search &amp; Results</h1>
+          <p class="section-sub">Clear compensation, transparent hiring steps, and match explanations</p>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="resetJobFilters()">Reset Filters</button>
+      </div>
+
+      <div class="layout-filters">
+        <!-- Filters Sidebar -->
+        <aside class="card" style="display:flex; flex-direction:column; gap:1rem; position:sticky; top:76px;">
+          <div>
+            <label style="font-size:0.78rem; font-weight:700; display:block; margin-bottom:0.38rem;">Search Keywords</label>
+            <input type="text" id="filter-q" class="input" placeholder="Title, skill, company..." oninput="renderJobSearch()">
+          </div>
+          <div>
+            <label style="font-size:0.78rem; font-weight:700; display:block; margin-bottom:0.38rem;">Location</label>
+            <input type="text" id="filter-loc" class="input" placeholder="City or Remote..." oninput="renderJobSearch()">
+          </div>
+          <div>
+            <label style="font-size:0.78rem; font-weight:700; display:block; margin-bottom:0.38rem;">Work Mode</label>
+            <select id="filter-mode" class="select" onchange="renderJobSearch()">
+              <option value="all">All Modes</option>
+              <option value="Remote">Remote</option>
+              <option value="Hybrid">Hybrid</option>
+              <option value="Office">Office</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:0.78rem; font-weight:700; display:block; margin-bottom:0.38rem;">Experience Level</label>
+            <select id="filter-exp" class="select" onchange="renderJobSearch()">
+              <option value="all">All Levels</option>
+              <option value="Entry">Student / 0–2 yrs</option>
+              <option value="Mid">Mid-Level (2–5 yrs)</option>
+              <option value="Senior">Senior (5+ yrs)</option>
+            </select>
+          </div>
+          <div style="border-top:1px solid var(--border); padding-top:0.85rem; display:flex; flex-direction:column; gap:0.6rem;">
+            <label style="display:flex; align-items:center; gap:0.55rem; font-size:0.83rem; font-weight:600; cursor:pointer;">
+              <input type="checkbox" id="filter-salary-only" onchange="renderJobSearch()"> Salary disclosed only
+            </label>
+            <label style="display:flex; align-items:center; gap:0.55rem; font-size:0.83rem; font-weight:600; cursor:pointer;">
+              <input type="checkbox" id="filter-saved-only" onchange="renderJobSearch()"> Saved jobs only
+            </label>
+          </div>
+        </aside>
+
+        <!-- Results -->
+        <div>
+          <div style="font-size:0.84rem; font-weight:600; color:var(--text-muted); margin-bottom:0.9rem;" id="jobs-result-count"></div>
+          <div style="display:flex; flex-direction:column; gap:1.05rem;" id="jobs-results-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DETAILED JOB DESCRIPTION -->
+    <section id="page-job-detail" class="page"></section>
+
+    <!-- 4. PROFESSIONAL PROFILE -->
+    <section id="page-profile" class="page"></section>
+
+    <!-- 5. PROFESSIONAL FEED -->
+    <section id="page-feed" class="page"></section>
+
+    <!-- 6. MESSAGES -->
+    <section id="page-messages" class="page"></section>
+
+    <!-- 7. COMPANY PROFILE -->
+    <section id="page-company" class="page"></section>
+
+    <!-- 8. APPLICATION TRACKER -->
+    <section id="page-tracker" class="page"></section>
+
+    <!-- 9. CAREER DASHBOARD -->
+    <section id="page-dashboard" class="page"></section>
+
+    <!-- 10. SETTINGS & NOTIFICATIONS -->
+    <section id="page-settings" class="page"></section>
+  </main>
+
+  <!-- Reusable Modal -->
+  <div class="modal-backdrop" id="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal" id="modal-body"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-wrap" id="toast-wrap"></div>
+
+  <script>
+    // =========================================================================
+    // HTML ESCAPE HELPER
+    // =========================================================================
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // =========================================================================
+    // SAMPLE DATA
+    // =========================================================================
+    const state = {
+      currentPage: "home",
+      persona: "active",
+      selectedJobId: 1,
+      selectedCompanyId: 1,
+      activeThreadId: 1,
+      recentlyViewedIds: [1, 2],
+
+      user: {
+        name: "Rohan Deshpande",
+        headline: "Frontend & Product Engineer • React, TypeScript, Accessibility",
+        location: "Bengaluru, India",
+        experienceYears: "3 years",
+        bio: "Building reliable, fast web interfaces with measurable user impact. Focused on fintech and developer tools.",
+        skills: ["React", "TypeScript", "JavaScript", "REST APIs", "CSS Architecture", "Node.js"],
+        education: "B.E. in Computer Science — Pune Institute of Technology (2022)",
+        achievements: [
+          "Reduced merchant checkout load time by 34% in previous team",
+          "Mentored 4 junior developers on accessible UI component patterns"
+        ],
+        projects: [
+          {
+            id: 1,
+            title: "PayClear Merchant Analytics UI",
+            description: "Interactive settlement dashboard handling 50k+ daily transactions with keyboard-first navigation.",
+            link: "portfolio.example/payclear",
+            tags: ["React", "TypeScript"]
+          },
+          {
+            id: 2,
+            title: "OpenForm Validator Library",
+            description: "Zero-dependency accessible form validation helper with clear error summaries.",
+            link: "github.example/openform",
+            tags: ["JavaScript", "Accessibility"]
+          }
+        ],
+        certificates: [
+          "AWS Certified Cloud Practitioner (2025)",
+          "Web Accessibility Specialist (WAI) Course"
+        ],
+        screeningDefaults: {
+          noticePeriod: "30 Days",
+          expectedCtc: "₹16 – 20 LPA",
+          preferredMode: "Hybrid / Remote"
+        },
+        profileViewsWeek: 34
+      },
+
+      companies: [
+        {
+          id: 1,
+          name: "FinStack Technologies",
+          short: "FS",
+          color: "linear-gradient(135deg, #2563eb, #1d4ed8)",
+          industry: "B2B Fintech SaaS",
+          hq: "Bengaluru",
+          size: "350–500 employees",
+          following: true,
+          overview: "FinStack builds automated treasury and GST reconciliation software for mid-market Indian businesses.",
+          culture: "Async-friendly documentation, transparent quarterly roadmaps, and dedicated Friday learning blocks.",
+          updates: [
+            "Published Q4 Engineering Reliability Report (99.97% API uptime).",
+            "Opened 2 frontend & data engineering roles for Bengaluru hybrid teams."
+          ]
+        },
+        {
+          id: 2,
+          name: "CloudCraft Systems",
+          short: "CC",
+          color: "linear-gradient(135deg, #0284c7, #0369a1)",
+          industry: "Cloud Developer Tools",
+          hq: "Hyderabad (Remote-First)",
+          size: "120–200 employees",
+          following: false,
+          overview: "CloudCraft creates observability and deployment dashboards for Kubernetes engineering teams.",
+          culture: "Remote-first across India, written design docs before coding, quarterly in-person offsites.",
+          updates: [
+            "Launched open-source latency profiler v2.4.",
+            "Expanding product engineering team with remote positions."
+          ]
+        },
+        {
+          id: 3,
+          name: "MedVantage Health",
+          short: "MV",
+          color: "linear-gradient(135deg, #059669, #047857)",
+          industry: "Digital Healthcare",
+          hq: "Pune",
+          size: "200–300 employees",
+          following: false,
+          overview: "MedVantage connects diagnostic labs and clinics with patient-friendly digital reports and appointment workflows.",
+          culture: "Structured mentorship for early-career engineers and calm 5-day workweeks.",
+          updates: [
+            "Partnered with 180+ diagnostic centers across Maharashtra."
+          ]
+        },
+        {
+          id: 4,
+          name: "GreenGrid Energy",
+          short: "GG",
+          color: "linear-gradient(135deg, #16a34a, #15803d)",
+          industry: "CleanTech & Smart Grid Analytics",
+          hq: "Mumbai",
+          size: "80–150 employees",
+          following: true,
+          overview: "GreenGrid helps commercial buildings monitor solar generation and reduce peak energy waste.",
+          culture: "Mission-driven engineering team with transparent career ladders.",
+          updates: [
+            "Opened Associate Data & Frontend roles for fresh graduates and 1–2 yr pros."
+          ]
+        },
+        {
+          id: 5,
+          name: "Veridian Retail Labs",
+          short: "VR",
+          color: "linear-gradient(135deg, #7c3aed, #6d28d9)",
+          industry: "E-Commerce Infrastructure",
+          hq: "Gurugram",
+          size: "600+ employees",
+          following: false,
+          overview: "Veridian powers inventory forecasting and omnichannel checkout for consumer retail brands.",
+          culture: "High-ownership product squads combining PMs, designers, and full-stack engineers.",
+          updates: [
+            "Hiring Senior Product & Platform Leads for 2026–27 expansion."
+          ]
+        }
+      ],
+
+      jobs: [
+        {
+          id: 1,
+          title: "Frontend Engineer — Design Systems",
+          companyId: 1,
+          location: "Bengaluru",
+          workMode: "Hybrid",
+          experienceLevel: "Mid",
+          experienceText: "2–4 years",
+          salary: "₹15 – 20 LPA",
+          benefits: "Health insurance (family), ₹40,000 annual learning budget, hybrid travel allowance",
+          workingHours: "10:00 AM – 6:30 PM IST, Monday to Friday (3 days in office)",
+          deadline: "18 Dec 2026",
+          applicants: "38 applicants",
+          hiringProcess: "1. Profile & Portfolio Review → 2. Practical UI Pairing (60m) → 3. Team & Hiring Manager Chat",
+          skills: ["React", "TypeScript", "CSS Architecture", "Accessibility"],
+          summary: "Own shared UI components and merchant dashboard workflows used daily by finance controllers.",
+          responsibilities: [
+            "Build and maintain accessible React + TypeScript components with comprehensive documentation.",
+            "Collaborate with product designers to simplify complex reconciliation tables.",
+            "Improve Core Web Vitals and reduce bundle regressions in CI."
+          ],
+          teamInfo: "Platform Frontend Squad (6 engineers, 2 product designers, 1 PM).",
+          recruiterName: "Ananya Kulkarni (Lead Talent Partner)",
+          recruiterVerified: true,
+          recruiterPermission: "Direct chat enabled for applicants; pre-apply Q&A open.",
+          canDirectMessage: true,
+          personaFit: ["active", "experienced"],
+          saved: true,
+          applied: true
+        },
+        {
+          id: 2,
+          title: "Product UI Engineer (Remote)",
+          companyId: 2,
+          location: "Remote (India)",
+          workMode: "Remote",
+          experienceLevel: "Mid",
+          experienceText: "2–5 years",
+          salary: "₹18 – 25 LPA",
+          benefits: "Home office setup grant (₹50,000), medical insurance, flexible PTO",
+          workingHours: null,
+          deadline: "24 Dec 2026",
+          applicants: "64 applicants",
+          hiringProcess: "1. Async Screening → 2. Live Architecture & React Review → 3. Founder Chat",
+          skills: ["React", "TypeScript", "REST APIs", "Performance"],
+          summary: "Craft responsive telemetry graphs and deployment workflows for cloud engineering teams.",
+          responsibilities: [
+            "Design clean, responsive data-heavy dashboards without UI lag.",
+            "Partner with Go backend engineers on API contracts and error states.",
+            "Write clear technical RFCs before major UI refactors."
+          ],
+          teamInfo: "Observability Experience Team (fully remote across 5 Indian cities).",
+          recruiterName: "Siddharth Nair (Technical Recruiter)",
+          recruiterVerified: true,
+          recruiterPermission: "Pre-apply Q&A available. Direct recruiter chat unlocks once shortlisted.",
+          canDirectMessage: false,
+          personaFit: ["active", "experienced"],
+          saved: false,
+          applied: true
+        },
+        {
+          id: 3,
+          title: "Associate Frontend Developer",
+          companyId: 3,
+          location: "Pune",
+          workMode: "Office",
+          experienceLevel: "Entry",
+          experienceText: "0–2 years (Graduates welcome)",
+          salary: null,
+          benefits: null,
+          workingHours: "9:30 AM – 6:00 PM IST, 5 days a week",
+          deadline: "15 Dec 2026",
+          applicants: "42 applicants",
+          hiringProcess: "1. Portfolio / Project Check → 2. Basics & DOM Task → 3. Engineering Manager Interview",
+          skills: ["JavaScript", "React", "HTML/CSS", "Accessibility"],
+          summary: "Build patient-friendly diagnostic report portals with guided mentorship from senior engineers.",
+          responsibilities: [
+            "Implement mobile-first patient appointment booking screens.",
+            "Fix UI bugs and improve form clarity for non-technical users.",
+            "Participate in weekly code reviews and QA testing."
+          ],
+          teamInfo: "Patient Portal Team (4 engineers + dedicated mentor).",
+          recruiterName: "Meera Joshi (Campus & Early-Career Hiring)",
+          recruiterVerified: true,
+          recruiterPermission: "Pre-apply Q&A open. Direct messaging enabled after application.",
+          canDirectMessage: true,
+          personaFit: ["student", "active"],
+          saved: false,
+          applied: false
+        },
+        {
+          id: 4,
+          title: "Junior Full-Stack & Data Visualization Engineer",
+          companyId: 4,
+          location: "Mumbai",
+          workMode: "Hybrid",
+          experienceLevel: "Entry",
+          experienceText: "1–2 years",
+          salary: "₹9 – 13 LPA",
+          benefits: "Commute pass, health cover, paid certification reimbursements",
+          workingHours: "10:00 AM – 6:30 PM IST (2 days remote)",
+          deadline: null,
+          applicants: null,
+          hiringProcess: "1. Screening Q&A → 2. Small Take-Home Chart Task → 3. Team Discussion",
+          skills: ["React", "Node.js", "REST APIs", "JavaScript"],
+          summary: "Visualize live solar and smart-meter energy consumption metrics for commercial campuses.",
+          responsibilities: [
+            "Build clean energy-usage dashboards and exportable PDF reports.",
+            "Maintain Node.js endpoints serving hourly sensor summaries."
+          ],
+          teamInfo: "Grid Analytics Squad (5 engineers).",
+          recruiterName: "Kabir Verma (People Operations)",
+          recruiterVerified: true,
+          recruiterPermission: "Direct chat enabled for verified candidates.",
+          canDirectMessage: true,
+          personaFit: ["student", "active"],
+          saved: true,
+          applied: false
+        },
+        {
+          id: 5,
+          title: "Senior Frontend Architect — Checkout Platform",
+          companyId: 5,
+          location: "Gurugram",
+          workMode: "Hybrid",
+          experienceLevel: "Senior",
+          experienceText: "5–8 years",
+          salary: "₹26 – 34 LPA",
+          benefits: "ESOP options, comprehensive family insurance, annual wellness stipend",
+          workingHours: "Flexible core hours (11:00 AM – 5:00 PM IST)",
+          deadline: "30 Dec 2026",
+          applicants: null,
+          hiringProcess: "1. Recruiter Intro → 2. Frontend System Design → 3. Cross-Functional Leadership",
+          skills: ["React", "TypeScript", "CSS Architecture", "System Design"],
+          summary: "Lead frontend architecture and reliability standards across multi-brand retail storefronts.",
+          responsibilities: [
+            "Define micro-frontend and performance budgets across 4 product squads.",
+            "Mentor staff/senior engineers and partner with VP of Engineering."
+          ],
+          teamInfo: "Core Checkout Architecture Group.",
+          recruiterName: "Priya Menon (Principal Talent Advisor)",
+          recruiterVerified: true,
+          recruiterPermission: "Direct messaging enabled for experienced profiles (5+ yrs) or applicants.",
+          canDirectMessage: false,
+          personaFit: ["experienced"],
+          saved: false,
+          applied: false
+        }
+      ],
+
+      applications: [
+        {
+          id: 101,
+          jobId: 1,
+          status: "Shortlisted",
+          appliedDate: "22 Nov 2026",
+          lastUpdate: "Today, 10:30 AM — Recruiter proposed Practical UI Pairing interview slots.",
+          interviewDate: "30 Nov 2026, 4:00 PM IST"
+        },
+        {
+          id: 102,
+          jobId: 2,
+          status: "Viewed",
+          appliedDate: "24 Nov 2026",
+          lastUpdate: "Yesterday — Hiring team viewed your profile and OpenForm project.",
+          interviewDate: null
+        }
+      ],
+
+      threads: [
+        {
+          id: 1,
+          contactName: "Ananya Kulkarni",
+          contactRole: "Lead Talent Partner • FinStack Technologies",
+          verified: true,
+          permissionNote: "Direct messaging enabled (Application Shortlisted)",
+          jobId: 1,
+          unread: 1,
+          messages: [
+            { sender: "them", text: "Hi Rohan, we reviewed your PayClear Merchant Analytics project and shortlisted your profile for Frontend Engineer — Design Systems.", time: "10:25 AM" },
+            { sender: "them", text: "Would 30 Nov at 4:00 PM IST work for a 60-minute practical UI pairing session? (No phone spam—all updates stay here unless you request a call.)", time: "10:26 AM" }
+          ]
+        },
+        {
+          id: 2,
+          contactName: "Siddharth Nair",
+          contactRole: "Technical Recruiter • CloudCraft Systems",
+          verified: true,
+          permissionNote: "Application Q&A Channel (Direct DM unlocks on shortlisting)",
+          jobId: 2,
+          unread: 0,
+          messages: [
+            { sender: "me", text: "Hi Siddharth, could you share if the Product UI Engineer role involves on-call shifts?", time: "Yesterday" },
+            { sender: "them", text: "Thanks for asking! No on-call rotations for UI engineers—only standard sprint hours.", time: "Yesterday" }
+          ]
+        },
+        {
+          id: 3,
+          contactName: "Vikramaditya Rao",
+          contactRole: "Staff Engineer • Peer Connection",
+          verified: false,
+          permissionNote: "Professional Connection",
+          jobId: null,
+          unread: 0,
+          messages: [
+            { sender: "them", text: "Great breakdown in your feed post about accessible data tables! Happy to review your portfolio anytime.", time: "2 days ago" }
+          ]
+        }
+      ],
+
+      feedPosts: [
+        {
+          id: 1,
+          author: "Vikramaditya Rao",
+          role: "Staff Frontend Engineer • FinStack Technologies",
+          category: "Career Advice",
+          time: "3h ago",
+          content: "When reviewing frontend portfolios, three things stand out immediately: 1) Clear explanation of a real performance bottleneck you fixed, 2) Keyboard accessibility on modals and tables, and 3) Honest notes on trade-offs you made.",
+          likes: 42,
+          liked: false,
+          comments: ["Very helpful checklist—especially keyboard accessibility!"]
+        },
+        {
+          id: 2,
+          author: "Meera Joshi",
+          role: "Early-Career Hiring Lead • MedVantage Health",
+          category: "Hiring Update",
+          time: "1d ago",
+          content: "For students and 0–2 yr developers: you do not need 10 clone projects. One well-tested project that solves a real everyday workflow (with a clean README) puts you in the top 15% of applicants.",
+          likes: 68,
+          liked: true,
+          comments: []
+        },
+        {
+          id: 3,
+          author: "Rohan Deshpande",
+          role: "Frontend & Product Engineer",
+          category: "Project Showcase",
+          time: "2d ago",
+          content: "Published v1.2 of OpenForm Validator—added live screen-reader error summaries and reduced bundle footprint to 2.8 kB gzipped. Feedback from fellow UI engineers is welcome!",
+          likes: 29,
+          liked: false,
+          comments: ["Clean API design, just starred the demo."]
+        }
+      ],
+
+      notifications: [
+        { id: 1, text: "FinStack Technologies shortlisted your application for Frontend Engineer — Design Systems.", time: "2h ago", unread: true, targetPage: "tracker" },
+        { id: 2, text: "CloudCraft Systems viewed your profile and OpenForm Validator project.", time: "1d ago", unread: true, targetPage: "dashboard" },
+        { id: 3, text: "2 new jobs match your saved search: 'React + Bengaluru / Remote'.", time: "2d ago", unread: true, targetPage: "jobs" },
+        { id: 4, text: "Weekly Digest ready: 34 profile views (+18% vs last week).", time: "3d ago", unread: false, targetPage: "dashboard" }
+      ],
+
+      settings: {
+        weeklyDigest: true,
+        savedSearchAlerts: true,
+        recruiterUpdates: true,
+        allowDirectRecruiterMsg: true,
+        hidePrivatePhone: true
+      }
+    };
+
+    // =========================================================================
+    // HELPERS & NAVIGATION
+    // =========================================================================
+    function getCompany(id) {
+      return state.companies.find(c => c.id === id);
+    }
+    function getJob(id) {
+      return state.jobs.find(j => j.id === id);
+    }
+
+    function computeProfileCompleteness() {
+      let score = 40;
+      if (state.user.headline.trim().length > 10) score += 10;
+      if (state.user.bio.trim().length > 20) score += 10;
+      if (state.user.skills.length >= 4) score += 10;
+      if (state.user.projects.length >= 2) score += 15;
+      if (state.user.certificates.length >= 1) score += 10;
+      if (state.user.achievements.length >= 1) score += 5;
+      return Math.min(100, score);
+    }
+
+    function getMatchDetails(job) {
+      const overlap = job.skills.filter(s =>
+        state.user.skills.some(us => us.toLowerCase() === s.toLowerCase())
+      );
+      const ratio = overlap.length / Math.max(1, job.skills.length);
+      let score = Math.round(62 + ratio * 28 + (job.personaFit.includes(state.persona) ? 8 : 0));
+      score = Math.min(98, score);
+
+      const parts = [];
+      if (overlap.length) parts.push(`Matches ${overlap.length}/${job.skills.length} skills (${overlap.slice(0, 3).join(", ")})`);
+      if (job.workMode === "Remote" || job.workMode === "Hybrid") parts.push(`${job.workMode} aligns with your preference`);
+      if (job.personaFit.includes(state.persona)) parts.push("Fits your current career goal");
+      return {
+        score,
+        reason: parts.join(" • ") || "Matches your general engineering background"
+      };
+    }
+
+    function updateNavBadges() {
+      document.getElementById("nav-tracker-count").textContent = state.applications.length;
+      const unreadMsgs = state.threads.reduce((sum, t) => sum + t.unread, 0);
+      document.getElementById("nav-msg-count").textContent = unreadMsgs || state.threads.length;
+      const unreadNotifs = state.notifications.filter(n => n.unread).length;
+      const notifDot = document.getElementById("nav-notif-count");
+      notifDot.textContent = unreadNotifs;
+      notifDot.style.display = unreadNotifs > 0 ? "grid" : "none";
+    }
+
+    function navigate(pageId, param) {
+      if (pageId === "job-detail" && param) {
+        state.selectedJobId = param;
+        state.recentlyViewedIds = [param, ...state.recentlyViewedIds.filter(id => id !== param)].slice(0, 5);
+      }
+      if (pageId === "company" && param) {
+        state.selectedCompanyId = param;
+      }
+
+      state.currentPage = pageId;
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.getElementById(`page-${pageId}`).classList.add("active");
+
+      document.querySelectorAll(".nav-item").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.page === pageId);
+      });
+
+      renderPage(pageId);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderPage(pageId) {
+      updateNavBadges();
+      if (pageId === "home") renderHome();
+      if (pageId === "jobs") renderJobSearch();
+      if (pageId === "job-detail") renderJobDetail();
+      if (pageId === "profile") renderProfile();
+      if (pageId === "feed") renderFeed();
+      if (pageId === "messages") renderMessages();
+      if (pageId === "company") renderCompany();
+      if (pageId === "tracker") renderTracker();
+      if (pageId === "dashboard") renderDashboard();
+      if (pageId === "settings") renderSettings();
+    }
+
+    function showToast(msg) {
+      const wrap = document.getElementById("toast-wrap");
+      const el = document.createElement("div");
+      el.className = "toast";
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => el.remove(), 3400);
+    }
+
+    function closeModal() {
+      document.getElementById("modal-backdrop").classList.remove("open");
+    }
+
+    function changePersona(val) {
+      state.persona = val;
+      renderPage(state.currentPage);
+      const labels = {
+        active: "Active Job Seeker view active — highlighting fast matches & deadlines.",
+        student: "Student / Early-Career view active — highlighting entry roles & portfolio exposure.",
+        experienced: "Experienced Pro view active — highlighting senior roles & strategic connections."
+      };
+      showToast(labels[val]);
+    }
+
+    function filterBySkill(skill) {
+      navigate("jobs");
+      document.getElementById("filter-q").value = skill;
+      renderJobSearch();
+    }
+
+    // =========================================================================
+    // 1. HOMEPAGE
+    // =========================================================================
+    function runHomeSearch() {
+      const q = document.getElementById("home-search-q").value;
+      const loc = document.getElementById("home-search-loc").value;
+      navigate("jobs");
+      document.getElementById("filter-q").value = q;
+      document.getElementById("filter-loc").value = loc;
+      renderJobSearch();
+    }
+
+    function renderHome() {
+      const personaMeta = {
+        active: ["Tailored for Active Job Seekers", "Transparent roles with verified recruiters, clear match explanations, and zero repetitive screening forms."],
+        student: ["Tailored for Students & Early Career", "Discover entry-level roles, showcase projects to recruiters, and learn directly from hiring mentors."],
+        experienced: ["Tailored for Experienced Professionals", "Target senior roles with transparent compensation bands and permissioned direct recruiter networking."]
+      };
+      document.getElementById("home-persona-badge").textContent = personaMeta[state.persona][0];
+      document.getElementById("home-persona-sub").textContent = personaMeta[state.persona][1];
+
+      const pct = computeProfileCompleteness();
+      document.getElementById("home-completeness-pct").textContent = pct + "%";
+      document.getElementById("home-completeness-bar").style.width = pct + "%";
+      document.getElementById("home-views-count").textContent = state.user.profileViewsWeek;
+
+      const recs = [...state.jobs]
+        .sort((a, b) => (b.personaFit.includes(state.persona) ? 1 : 0) - (a.personaFit.includes(state.persona) ? 1 : 0))
+        .slice(0, 4);
+
+      document.getElementById("home-recommended-jobs").innerHTML = recs.map(job => {
+        const comp = getCompany(job.companyId);
+        const match = getMatchDetails(job);
+        return `
+          <div class="card card-hover job-card">
+            <div class="job-head">
+              <div style="display:flex; gap:0.75rem; align-items:center;">
+                <div class="company-mark" style="background:${escapeHtml(comp.color)}">${escapeHtml(comp.short)}</div>
+                <div>
+                  <div class="job-title" onclick="navigate('job-detail', ${job.id})">${escapeHtml(job.title)}</div>
+                  <div class="job-meta">
+                    <a href="javascript:void(0)" onclick="navigate('company', ${comp.id})">${escapeHtml(comp.name)}</a> • ${escapeHtml(job.location)}
+                  </div>
+                </div>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="toggleSaveJob(${job.id})" title="Save job">
+                ${job.saved ? "★ Saved" : "☆ Save"}
+              </button>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
+              <span class="badge ${job.salary ? "badge-green" : ""}">${job.salary ? escapeHtml(job.salary) : "Salary not disclosed"}</span>
+              <span class="badge badge-blue">${escapeHtml(job.workMode)}</span>
+              ${job.recruiterVerified ? `<span class="badge badge-purple">✓ Verified Recruiter</span>` : ""}
+            </div>
+            <div class="match-box">
+              <span class="match-score-pill">${match.score}% Match</span>
+              <span>${escapeHtml(match.reason)}</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:0.2rem;">
+              <span style="font-size:0.75rem; color:var(--text-light);">${escapeHtml(job.applicants || "Applicants not disclosed")}</span>
+              <button class="btn btn-soft btn-sm" onclick="navigate('job-detail', ${job.id})">View Details →</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("home-companies").innerHTML = state.companies.slice(0, 4).map(c => {
+        const openCount = state.jobs.filter(j => j.companyId === c.id).length;
+        return `
+          <div class="card card-hover" style="cursor:pointer;" onclick="navigate('company', ${c.id})">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.6rem;">
+              <div style="display:flex; gap:0.7rem; align-items:center;">
+                <div class="company-mark" style="background:${escapeHtml(c.color)}; width:40px; height:40px;">${escapeHtml(c.short)}</div>
+                <div>
+                  <strong style="font-size:0.94rem;">${escapeHtml(c.name)}</strong>
+                  <div style="font-size:0.76rem; color:var(--text-light);">${escapeHtml(c.industry)} • ${escapeHtml(c.hq)}</div>
+                </div>
+              </div>
+              <span class="badge badge-blue">${openCount} open</span>
+            </div>
+            <p style="font-size:0.81rem; color:var(--text-muted);">${escapeHtml(c.overview)}</p>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("home-feed-preview").innerHTML = state.feedPosts.slice(0, 2).map(p => `
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem; margin-bottom:0.45rem;">
+            <div>
+              <strong style="font-size:0.9rem;">${escapeHtml(p.author)}</strong>
+              <span style="font-size:0.77rem; color:var(--text-light);"> • ${escapeHtml(p.role)}</span>
+            </div>
+            <span class="badge badge-blue">${escapeHtml(p.category)}</span>
+          </div>
+          <p style="font-size:0.85rem; color:var(--navy-soft);">${escapeHtml(p.content)}</p>
+        </div>
+      `).join("");
+
+      document.getElementById("home-tracker-summary").innerHTML = state.applications.map(app => {
+        const job = getJob(app.jobId);
+        const comp = getCompany(job.companyId);
+        return `
+          <div style="padding:0.7rem 0.8rem; border-radius:12px; background:var(--bg-subtle); border:1px solid var(--border); cursor:pointer; transition:border-color 0.15s;" onmouseover="this.style.borderColor='var(--blue-border)'" onmouseout="this.style.borderColor='var(--border)'" onclick="navigate('tracker')">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+              <strong style="font-size:0.83rem;">${escapeHtml(job.title)}</strong>
+              <span class="badge badge-blue">${escapeHtml(app.status)}</span>
+            </div>
+            <div style="font-size:0.75rem; color:var(--text-muted); margin-top:0.25rem;">${escapeHtml(comp.name)} • ${escapeHtml(app.lastUpdate)}</div>
+          </div>
+        `;
+      }).join("");
+
+      const skills = ["TypeScript", "React", "Accessibility", "System Design", "Node.js", "REST APIs"];
+      const skillsEl = document.getElementById("home-trending-skills");
+      skillsEl.innerHTML = "";
+      skills.forEach(sk => {
+        const btn = document.createElement("button");
+        btn.className = "btn btn-outline btn-sm";
+        btn.textContent = sk;
+        btn.onclick = () => filterBySkill(sk);
+        skillsEl.appendChild(btn);
+      });
+    }
+
+    // =========================================================================
+    // 2. JOB SEARCH & RESULTS
+    // =========================================================================
+    function resetJobFilters() {
+      document.getElementById("filter-q").value = "";
+      document.getElementById("filter-loc").value = "";
+      document.getElementById("filter-mode").value = "all";
+      document.getElementById("filter-exp").value = "all";
+      document.getElementById("filter-salary-only").checked = false;
+      document.getElementById("filter-saved-only").checked = false;
+      renderJobSearch();
+    }
+
+    function toggleSaveJob(jobId) {
+      const job = getJob(jobId);
+      job.saved = !job.saved;
+      renderPage(state.currentPage);
+      showToast(job.saved ? `Saved "${job.title}" to your Career Dashboard.` : `Removed "${job.title}" from saved jobs.`);
+    }
+
+    function renderJobSearch() {
+      const q = (document.getElementById("filter-q").value || "").trim().toLowerCase();
+      const loc = (document.getElementById("filter-loc").value || "").trim().toLowerCase();
+      const mode = document.getElementById("filter-mode").value;
+      const exp = document.getElementById("filter-exp").value;
+      const salaryOnly = document.getElementById("filter-salary-only").checked;
+      const savedOnly = document.getElementById("filter-saved-only").checked;
+
+      const list = state.jobs.filter(j => {
+        const comp = getCompany(j.companyId);
+        const matchQ = !q || j.title.toLowerCase().includes(q) || comp.name.toLowerCase().includes(q) || j.skills.some(s => s.toLowerCase().includes(q));
+        const matchLoc = !loc || j.location.toLowerCase().includes(loc) || j.workMode.toLowerCase().includes(loc);
+        const matchMode = mode === "all" || j.workMode === mode;
+        const matchExp = exp === "all" || j.experienceLevel === exp;
+        const matchSalary = !salaryOnly || Boolean(j.salary);
+        const matchSaved = !savedOnly || j.saved;
+        return matchQ && matchLoc && matchMode && matchExp && matchSalary && matchSaved;
+      });
+
+      document.getElementById("jobs-result-count").textContent = `Showing ${list.length} of ${state.jobs.length} verified roles`;
+
+      const container = document.getElementById("jobs-results-list");
+      if (!list.length) {
+        container.innerHTML = `<div class="card" style="text-align:center; padding:2.75rem;">
+          <strong>No jobs match your current filters.</strong>
+          <p class="section-sub" style="margin-top:0.35rem;">Try clearing filters or broadening your location.</p>
+        </div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(job => {
+        const comp = getCompany(job.companyId);
+        const match = getMatchDetails(job);
+        return `
+          <article class="card card-hover job-card">
+            <div class="job-head">
+              <div style="display:flex; gap:0.85rem; align-items:center;">
+                <div class="company-mark" style="background:${escapeHtml(comp.color)}">${escapeHtml(comp.short)}</div>
+                <div>
+                  <div class="job-title" onclick="navigate('job-detail', ${job.id})">${escapeHtml(job.title)}</div>
+                  <div class="job-meta">
+                    <a href="javascript:void(0)" onclick="navigate('company', ${comp.id})"><strong>${escapeHtml(comp.name)}</strong></a> • ${escapeHtml(job.location)} • ${escapeHtml(job.experienceText)}
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex; gap:0.45rem; align-items:center;">
+                ${job.applied ? `<span class="badge badge-green">✓ Applied</span>` : ""}
+                <button class="btn btn-outline btn-sm" onclick="toggleSaveJob(${job.id})">${job.saved ? "★ Saved" : "☆ Save"}</button>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
+              <span class="badge ${job.salary ? "badge-green" : ""}">${job.salary ? escapeHtml(job.salary) : "Salary: Not provided by employer"}</span>
+              <span class="badge badge-blue">${escapeHtml(job.workMode)}</span>
+              <span class="badge">${escapeHtml(job.applicants || "Applicants: Not provided")}</span>
+              ${job.recruiterVerified ? `<span class="badge badge-purple">🛡️ Verified Recruiter</span>` : ""}
+            </div>
+
+            <p style="font-size:0.86rem; color:var(--text-muted);">${escapeHtml(job.summary)}</p>
+            <div class="match-box">
+              <span class="match-score-pill">${match.score}% Match</span>
+              <span>${escapeHtml(match.reason)}</span>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.65rem; padding-top:0.2rem;">
+              <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
+                ${job.skills.map(s => `<span class="badge">${escapeHtml(s)}</span>`).join("")}
+              </div>
+              <div style="display:flex; gap:0.5rem;">
+                <button class="btn btn-outline btn-sm" onclick="navigate('job-detail', ${job.id})">Read Full Details</button>
+                <button class="btn btn-primary btn-sm" ${job.applied ? "disabled" : ""} onclick="openApplyModal(${job.id})">
+                  ${job.applied ? "Applied" : "Quick Apply"}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 3. DETAILED JOB DESCRIPTION
+    // =========================================================================
+    function renderJobDetail() {
+      const job = getJob(state.selectedJobId) || state.jobs[0];
+      const comp = getCompany(job.companyId);
+      const match = getMatchDetails(job);
+      const valOrMissing = (val) => val ? `<strong>${escapeHtml(val)}</strong>` : `<span class="not-provided">Not provided by employer</span>`;
+
+      document.getElementById("page-job-detail").innerHTML = `
+        <div style="margin-bottom:1.1rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+          <button class="btn btn-outline btn-sm" onclick="navigate('jobs')">← Back to Job Results</button>
+          <span style="font-size:0.8rem; color:var(--text-light);">Job ID #NK-${1000 + job.id} • Authenticity Verified</span>
+        </div>
+
+        <div class="layout-sidebar">
+          <div style="display:flex; flex-direction:column; gap:1.2rem;">
+            <!-- Header Card -->
+            <div class="card">
+              <div class="job-head" style="margin-bottom:0.95rem;">
+                <div style="display:flex; gap:0.95rem; align-items:center;">
+                  <div class="company-mark" style="background:${escapeHtml(comp.color)}; width:54px; height:54px; font-size:1.15rem;">${escapeHtml(comp.short)}</div>
+                  <div>
+                    <h1 style="font-size:1.4rem; font-weight:800;">${escapeHtml(job.title)}</h1>
+                    <div class="job-meta" style="font-size:0.9rem;">
+                      <a href="javascript:void(0)" onclick="navigate('company', ${comp.id})"><strong>${escapeHtml(comp.name)}</strong></a> • ${escapeHtml(job.location)} (${escapeHtml(job.workMode)})
+                    </div>
+                  </div>
+                </div>
+                <button class="btn btn-outline" onclick="toggleSaveJob(${job.id})">${job.saved ? "★ Saved" : "☆ Save Job"}</button>
+              </div>
+
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
+                <span class="badge badge-purple">🛡️ Verified Employer &amp; Recruiter</span>
+                <span class="badge badge-blue">${escapeHtml(job.workMode)}</span>
+                <span class="badge ${job.salary ? "badge-green" : ""}">${job.salary ? escapeHtml(job.salary) : "Salary: Not provided by employer"}</span>
+                <span class="badge">${escapeHtml(job.applicants || "Applicants: Not provided by employer")}</span>
+              </div>
+
+              <div class="match-box" style="margin-bottom:1.1rem;">
+                <span class="match-score-pill">${match.score}% Match</span>
+                <span>${escapeHtml(match.reason)}</span>
+              </div>
+
+              <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+                <button class="btn btn-primary" ${job.applied ? "disabled" : ""} onclick="openApplyModal(${job.id})">
+                  ${job.applied ? "✓ Applied (View in Tracker)" : "Apply with Profile"}
+                </button>
+                <button class="btn btn-soft" onclick="openAskQuestionModal(${job.id})">
+                  💬 Ask a Question Before Applying
+                </button>
+                ${job.canDirectMessage && state.settings.allowDirectRecruiterMsg
+                  ? `<button class="btn btn-outline" onclick="openRecruiterChatFromJob(${job.id})">Message Recruiter</button>`
+                  : `<span class="badge" style="align-self:center;">🔒 ${escapeHtml(job.recruiterPermission)}</span>`
+                }
+              </div>
+            </div>
+
+            <!-- Before You Apply Summary -->
+            <div class="card" style="background:var(--amber-soft); border-color:var(--amber-border);">
+              <h2 style="font-size:1.05rem; font-weight:800; margin-bottom:0.75rem;">📋 Before You Apply — Key Requirements Summary</h2>
+              <div class="grid-2" style="font-size:0.85rem; gap:0.7rem;">
+                <div>Experience Required: <strong>${escapeHtml(job.experienceText)}</strong></div>
+                <div>Work Mode: <strong>${escapeHtml(job.workMode)} (${escapeHtml(job.location)})</strong></div>
+                <div>Compensation: ${valOrMissing(job.salary)}</div>
+                <div>Application Deadline: ${valOrMissing(job.deadline)}</div>
+                <div>Working Hours: ${valOrMissing(job.workingHours)}</div>
+                <div>Core Skills: <strong>${escapeHtml(job.skills.join(", "))}</strong></div>
+              </div>
+            </div>
+
+            <!-- Responsibilities & Day-to-Day -->
+            <div class="card">
+              <h2 style="font-size:1.05rem; font-weight:700; margin-bottom:0.65rem;">Role Overview &amp; Day-to-Day Responsibilities</h2>
+              <p style="font-size:0.89rem; color:var(--text-muted); margin-bottom:0.9rem;">${escapeHtml(job.summary)}</p>
+              <ul style="padding-left:1.25rem; display:flex; flex-direction:column; gap:0.5rem; font-size:0.88rem; color:var(--navy-soft);">
+                ${job.responsibilities.map(r => `<li>${escapeHtml(r)}</li>`).join("")}
+              </ul>
+            </div>
+
+            <!-- Compensation, Benefits & Hiring Process -->
+            <div class="card">
+              <h2 style="font-size:1.05rem; font-weight:700; margin-bottom:0.8rem;">Compensation, Benefits &amp; Hiring Process</h2>
+              <div style="display:flex; flex-direction:column; gap:0.7rem; font-size:0.87rem;">
+                <div><strong>Salary Range:</strong> ${valOrMissing(job.salary)}</div>
+                <div><strong>Benefits &amp; Perks:</strong> ${valOrMissing(job.benefits)}</div>
+                <div><strong>Expected Working Hours:</strong> ${valOrMissing(job.workingHours)}</div>
+                <div><strong>Hiring Process:</strong> <strong>${escapeHtml(job.hiringProcess)}</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Sidebar: Company & Recruiter -->
+          <aside style="display:flex; flex-direction:column; gap:1.1rem;">
+            <div class="card">
+              <strong style="font-size:0.95rem; display:block; margin-bottom:0.45rem;">Recruiter &amp; Authenticity</strong>
+              <div style="font-size:0.85rem; color:var(--navy-soft); margin-bottom:0.35rem;"><strong>${escapeHtml(job.recruiterName)}</strong></div>
+              <div style="font-size:0.78rem; color:var(--green); font-weight:600; margin-bottom:0.65rem;">✓ Verified Company Domain &amp; Job Posting</div>
+              <div style="font-size:0.79rem; color:var(--text-muted); background:var(--bg-subtle); padding:0.7rem; border-radius:10px; border:1px solid var(--border);">
+                <strong>Contact Policy:</strong> ${escapeHtml(job.recruiterPermission)} Private phone/email are never shared without consent.
+              </div>
+            </div>
+
+            <div class="card">
+              <strong style="font-size:0.95rem; display:block; margin-bottom:0.45rem;">About ${escapeHtml(comp.name)}</strong>
+              <p style="font-size:0.83rem; color:var(--text-muted); margin-bottom:0.6rem;">${escapeHtml(comp.overview)}</p>
+              <div style="font-size:0.81rem; margin-bottom:0.85rem;"><strong>Team:</strong> ${escapeHtml(job.teamInfo)}</div>
+              <button class="btn btn-outline btn-sm" style="width:100%;" onclick="navigate('company', ${comp.id})">View Company Profile →</button>
+            </div>
+          </aside>
+        </div>
+      `;
+    }
+
+    // Apply Modal
+    function openApplyModal(jobId) {
+      const job = getJob(jobId);
+      const comp = getCompany(job.companyId);
+      document.getElementById("modal-body").innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1.1rem;">
+          <div>
+            <span class="badge badge-blue" style="margin-bottom:0.4rem;">Profile Auto-Fill (No Repetitive Forms)</span>
+            <h3 style="font-size:1.18rem; font-weight:800;">Apply to ${escapeHtml(job.title)}</h3>
+            <p class="section-sub">${escapeHtml(comp.name)} • ${escapeHtml(job.location)}</p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button>
+        </div>
+        <div class="card" style="background:var(--bg-subtle); margin-bottom:1.1rem; font-size:0.85rem;">
+          <div style="margin-bottom:0.45rem;"><strong>Applicant:</strong> ${escapeHtml(state.user.name)} (${escapeHtml(state.user.experienceYears)})</div>
+          <div style="margin-bottom:0.45rem;"><strong>Notice Period:</strong> ${escapeHtml(state.user.screeningDefaults.noticePeriod)}</div>
+          <div style="margin-bottom:0.45rem;"><strong>Expected Compensation:</strong> ${escapeHtml(state.user.screeningDefaults.expectedCtc)}</div>
+          <div><strong>Attached Projects:</strong> ${state.user.projects.length} portfolio projects + ${state.user.certificates.length} certificates</div>
+        </div>
+        <label style="font-size:0.8rem; font-weight:600; display:block; margin-bottom:0.38rem;">Optional Note to Recruiter (Simulated)</label>
+        <textarea id="apply-note" class="textarea" rows="3" placeholder="Briefly highlight why you're excited about this role..."></textarea>
+        <div style="display:flex; justify-content:flex-end; gap:0.6rem; margin-top:1.1rem;">
+          <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+          <button class="btn btn-primary" onclick="submitApplication(${job.id})">Submit Simulated Application</button>
+        </div>
+      `;
+      document.getElementById("modal-backdrop").classList.add("open");
+    }
+
+    function submitApplication(jobId) {
+      const job = getJob(jobId);
+      const comp = getCompany(job.companyId);
+      if (job.applied) return;
+      job.applied = true;
+
+      state.applications.unshift({
+        id: Date.now(),
+        jobId: job.id,
+        status: "Applied",
+        appliedDate: "27 Nov 2026",
+        lastUpdate: "Just now — Profile & portfolio submitted (simulated).",
+        interviewDate: null
+      });
+
+      state.notifications.unshift({
+        id: Date.now(),
+        text: `Application submitted for ${job.title} at ${comp.name} (Prototype simulation).`,
+        time: "Just now",
+        unread: true,
+        targetPage: "tracker"
+      });
+
+      closeModal();
+      renderPage(state.currentPage);
+      showToast(`Simulated application submitted to ${comp.name}. Track status in Tracker.`);
+    }
+
+    // Ask Question Modal
+    function openAskQuestionModal(jobId) {
+      const job = getJob(jobId);
+      document.getElementById("modal-body").innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1.1rem;">
+          <div>
+            <h3 style="font-size:1.12rem; font-weight:800;">Ask a Question Before Applying</h3>
+            <p class="section-sub">To: ${escapeHtml(job.recruiterName)} • ${escapeHtml(job.title)}</p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button>
+        </div>
+        <p style="font-size:0.83rem; color:var(--text-muted); margin-bottom:0.85rem;">
+          Clarify team size, work hours, or tech stack before submitting an application. Your private contact info stays hidden.
+        </p>
+        <textarea id="preapply-question" class="textarea" rows="3" placeholder="e.g., Could you share the expected hybrid days per week or frontend team size?"></textarea>
+        <div style="display:flex; justify-content:flex-end; gap:0.6rem; margin-top:1.1rem;">
+          <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+          <button class="btn btn-primary" onclick="sendPreApplyQuestion(${job.id})">Send Question</button>
+        </div>
+      `;
+      document.getElementById("modal-backdrop").classList.add("open");
+    }
+
+    function sendPreApplyQuestion(jobId) {
+      const text = document.getElementById("preapply-question").value.trim();
+      if (!text) return showToast("Please type your question first.");
+      const job = getJob(jobId);
+      const comp = getCompany(job.companyId);
+
+      let thread = state.threads.find(t => t.jobId === jobId);
+      if (!thread) {
+        thread = {
+          id: Date.now(),
+          contactName: job.recruiterName.split(" (")[0],
+          contactRole: `${comp.name} • Recruiter`,
+          verified: job.recruiterVerified,
+          permissionNote: "Pre-Application Q&A Channel",
+          jobId: job.id,
+          unread: 0,
+          messages: []
+        };
+        state.threads.unshift(thread);
+      }
+      thread.messages.push({ sender: "me", text, time: "Just now" });
+      thread.messages.push({ sender: "them", text: "Simulated reply: Thanks for reaching out! We've logged your pre-application question for the hiring team.", time: "Just now" });
+      state.activeThreadId = thread.id;
+      closeModal();
+      navigate("messages");
+      showToast("Question sent to Messages (simulated).");
+    }
+
+    function openRecruiterChatFromJob(jobId) {
+      let thread = state.threads.find(t => t.jobId === jobId);
+      if (!thread) {
+        const job = getJob(jobId);
+        const comp = getCompany(job.companyId);
+        thread = {
+          id: Date.now(),
+          contactName: job.recruiterName.split(" (")[0],
+          contactRole: `${comp.name} • Recruiter`,
+          verified: job.recruiterVerified,
+          permissionNote: job.recruiterPermission,
+          jobId: job.id,
+          unread: 0,
+          messages: [{ sender: "them", text: `Hi ${state.user.name.split(" ")[0]}, feel free to message here regarding ${job.title}.`, time: "Now" }]
+        };
+        state.threads.unshift(thread);
+      }
+      state.activeThreadId = thread.id;
+      navigate("messages");
+    }
+
+    // =========================================================================
+    // 4. PROFESSIONAL PROFILE
+    // =========================================================================
+    function renderProfile() {
+      const pct = computeProfileCompleteness();
+      const initials = state.user.name.trim().split(/\s+/).filter(Boolean).slice(0, 2).map(n => n[0].toUpperCase()).join("") || "U";
+
+      document.getElementById("page-profile").innerHTML = `
+        <div class="section-head">
+          <div>
+            <h1 style="font-size:1.5rem; font-weight:800;">Professional Profile &amp; Exposure</h1>
+            <p class="section-sub">Help recruiters discover you through verified skills, projects, and real achievements</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="openEditProfileModal()">✎ Edit Profile Info</button>
+        </div>
+
+        <div class="layout-sidebar">
+          <div style="display:flex; flex-direction:column; gap:1.2rem;">
+            <!-- Identity Card -->
+            <div class="card">
+              <div style="display:flex; gap:1.1rem; align-items:center; flex-wrap:wrap;">
+                <div class="company-mark" style="background:linear-gradient(135deg,var(--blue),var(--indigo)); width:68px; height:68px; font-size:1.4rem; border-radius:50%;">
+                  ${escapeHtml(initials)}
+                </div>
+                <div style="flex:1;">
+                  <h2 style="font-size:1.3rem; font-weight:800;">${escapeHtml(state.user.name)}</h2>
+                  <p style="font-size:0.92rem; color:var(--text-muted); margin-top:0.15rem;">${escapeHtml(state.user.headline)}</p>
+                  <div style="display:flex; flex-wrap:wrap; gap:0.45rem; margin-top:0.55rem;">
+                    <span class="badge">${escapeHtml(state.user.location)}</span>
+                    <span class="badge badge-blue">${escapeHtml(state.user.experienceYears)} experience</span>
+                    <span class="badge badge-green">Discoverable by Verified Recruiters</span>
+                  </div>
+                </div>
+              </div>
+              <p style="font-size:0.89rem; color:var(--navy-soft); margin-top:1.1rem; padding-top:1rem; border-top:1px solid var(--border);">${escapeHtml(state.user.bio)}</p>
+            </div>
+
+            <!-- Skills & Education -->
+            <div class="card">
+              <h3 style="font-size:1.02rem; font-weight:700; margin-bottom:0.7rem;">Skills &amp; Recruiter Search Tags</h3>
+              <div style="display:flex; flex-wrap:wrap; gap:0.45rem; margin-bottom:1.15rem;">
+                ${state.user.skills.map(s => `<span class="badge badge-blue">${escapeHtml(s)}</span>`).join("")}
+              </div>
+              <h3 style="font-size:1.02rem; font-weight:700; margin-bottom:0.35rem;">Education</h3>
+              <p style="font-size:0.87rem; color:var(--text-muted);">${escapeHtml(state.user.education)}</p>
+            </div>
+
+            <!-- Projects & Portfolio -->
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.9rem;">
+                <h3 style="font-size:1.02rem; font-weight:700;">Projects &amp; Portfolio</h3>
+                <button class="btn btn-soft btn-sm" onclick="openAddProjectModal()">+ Add Project</button>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:0.85rem;">
+                ${state.user.projects.map(p => `
+                  <div style="padding:1rem; border:1px solid var(--border); border-radius:12px; background:var(--bg-subtle);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+                      <strong style="font-size:0.95rem;">${escapeHtml(p.title)}</strong>
+                      <span style="font-size:0.76rem; font-weight:600; color:var(--blue);">${escapeHtml(p.link)}</span>
+                    </div>
+                    <p style="font-size:0.84rem; color:var(--text-muted); margin:0.4rem 0 0.6rem;">${escapeHtml(p.description)}</p>
+                    <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">${p.tags.map(t => `<span class="badge">${escapeHtml(t)}</span>`).join("")}</div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+
+            <!-- Achievements & Certificates -->
+            <div class="grid-2">
+              <div class="card">
+                <h3 style="font-size:0.98rem; font-weight:700; margin-bottom:0.6rem;">Achievements</h3>
+                <ul style="padding-left:1.15rem; font-size:0.85rem; color:var(--text-muted); display:flex; flex-direction:column; gap:0.45rem;">
+                  ${state.user.achievements.map(a => `<li>${escapeHtml(a)}</li>`).join("")}
+                </ul>
+              </div>
+              <div class="card">
+                <h3 style="font-size:0.98rem; font-weight:700; margin-bottom:0.6rem;">Certificates</h3>
+                <ul style="padding-left:1.15rem; font-size:0.85rem; color:var(--text-muted); display:flex; flex-direction:column; gap:0.45rem;">
+                  ${state.user.certificates.map(c => `<li>${escapeHtml(c)}</li>`).join("")}
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Profile Sidebar -->
+          <aside style="display:flex; flex-direction:column; gap:1.1rem;">
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; font-weight:700; font-size:0.93rem; margin-bottom:0.5rem;">
+                <span>Profile Completeness</span>
+                <span style="color:var(--blue);">${pct}%</span>
+              </div>
+              <div class="progress-track" style="margin-bottom:0.7rem;"><div class="progress-fill" style="width:${pct}%"></div></div>
+              <p style="font-size:0.81rem; color:var(--text-muted);">
+                ${pct === 100 ? "Your profile is fully optimized for recruiter search!" : "Add more projects or skills to increase visibility in recruiter searches."}
+              </p>
+            </div>
+
+            <div class="card">
+              <strong style="font-size:0.93rem; display:block; margin-bottom:0.45rem;">Quick-Apply Screening Defaults</strong>
+              <p style="font-size:0.79rem; color:var(--text-muted); margin-bottom:0.7rem;">Saved once so you never re-type repetitive answers:</p>
+              <div style="font-size:0.83rem; display:flex; flex-direction:column; gap:0.45rem; background:var(--bg-subtle); padding:0.75rem; border-radius:10px; border:1px solid var(--border);">
+                <div>Notice Period: <strong>${escapeHtml(state.user.screeningDefaults.noticePeriod)}</strong></div>
+                <div>Expected CTC: <strong>${escapeHtml(state.user.screeningDefaults.expectedCtc)}</strong></div>
+                <div>Work Mode: <strong>${escapeHtml(state.user.screeningDefaults.preferredMode)}</strong></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      `;
+    }
+
+    function openEditProfileModal() {
+      document.getElementById("modal-body").innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.1rem;">
+          <h3 style="font-size:1.12rem; font-weight:800;">Edit Professional Profile</h3>
+          <button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button>
+        </div>
+        <div style="display:grid; gap:0.85rem;">
+          <div><label style="font-size:0.78rem; font-weight:600; display:block; margin-bottom:0.3rem;">Full Name</label><input id="ep-name" class="input" value="${escapeHtml(state.user.name)}"></div>
+          <div><label style="font-size:0.78rem; font-weight:600; display:block; margin-bottom:0.3rem;">Headline</label><input id="ep-head" class="input" value="${escapeHtml(state.user.headline)}"></div>
+          <div><label style="font-size:0.78rem; font-weight:600; display:block; margin-bottom:0.3rem;">Location</label><input id="ep-loc" class="input" value="${escapeHtml(state.user.location)}"></div>
+          <div><label style="font-size:0.78rem; font-weight:600; display:block; margin-bottom:0.3rem;">Skills (comma separated)</label><input id="ep-skills" class="input" value="${escapeHtml(state.user.skills.join(", "))}"></div>
+          <div><label style="font-size:0.78rem; font-weight:600; display:block; margin-bottom:0.3rem;">Bio</label><textarea id="ep-bio" class="textarea" rows="3">${escapeHtml(state.user.bio)}</textarea></div>
+          <div><label style="font-size:0.78rem; font-weight:600; display:block; margin-bottom:0.3rem;">Expected CTC (Screening Default)</label><input id="ep-ctc" class="input" value="${escapeHtml(state.user.screeningDefaults.expectedCtc)}"></div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:0.6rem; margin-top:1.1rem;">
+          <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+          <button class="btn btn-primary" onclick="saveProfileEdits()">Save Changes</button>
+        </div>
+      `;
+      document.getElementById("modal-backdrop").classList.add("open");
+    }
+
+    function saveProfileEdits() {
+      state.user.name = document.getElementById("ep-name").value.trim() || state.user.name;
+      state.user.headline = document.getElementById("ep-head").value.trim() || state.user.headline;
+      state.user.location = document.getElementById("ep-loc").value.trim() || state.user.location;
+      state.user.bio = document.getElementById("ep-bio").value.trim() || state.user.bio;
+      state.user.screeningDefaults.expectedCtc = document.getElementById("ep-ctc").value.trim() || state.user.screeningDefaults.expectedCtc;
+      state.user.skills = document.getElementById("ep-skills").value.split(",").map(s => s.trim()).filter(Boolean);
+      closeModal();
+      renderProfile();
+      showToast("Profile updated.");
+    }
+
+    function openAddProjectModal() {
+      document.getElementById("modal-body").innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.1rem;">
+          <h3 style="font-size:1.12rem; font-weight:800;">Add Project to Portfolio</h3>
+          <button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button>
+        </div>
+        <div style="display:grid; gap:0.85rem;">
+          <div><label style="font-size:0.78rem; font-weight:600; display:block; margin-bottom:0.3rem;">Project Title</label><input id="np-title" class="input" placeholder="e.g., Invoice Accessibility Kit"></div>
+          <div><label style="font-size:0.78rem; font-weight:600; display:block; margin-bottom:0.3rem;">Impact &amp; Description</label><textarea id="np-desc" class="textarea" rows="3" placeholder="What did you build and what measurable outcome did it create?"></textarea></div>
+          <div><label style="font-size:0.78rem; font-weight:600; display:block; margin-bottom:0.3rem;">Link</label><input id="np-link" class="input" placeholder="github.example/project"></div>
+          <div><label style="font-size:0.78rem; font-weight:600; display:block; margin-bottom:0.3rem;">Tags (comma separated)</label><input id="np-tags" class="input" placeholder="React, TypeScript"></div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:0.6rem; margin-top:1.1rem;">
+          <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+          <button class="btn btn-primary" onclick="addNewProject()">Add Project</button>
+        </div>
+      `;
+      document.getElementById("modal-backdrop").classList.add("open");
+    }
+
+    function addNewProject() {
+      const title = document.getElementById("np-title").value.trim();
+      const description = document.getElementById("np-desc").value.trim();
+      if (!title || !description) return showToast("Please fill in title and description.");
+      state.user.projects.unshift({
+        id: Date.now(),
+        title,
+        description,
+        link: document.getElementById("np-link").value.trim() || "portfolio.example/demo",
+        tags: document.getElementById("np-tags").value.split(",").map(s => s.trim()).filter(Boolean)
+      });
+      closeModal();
+      renderProfile();
+      showToast("Project added to your portfolio.");
+    }
+
+    // =========================================================================
+    // 5. PROFESSIONAL FEED
+    // =========================================================================
+    function renderFeed() {
+      document.getElementById("page-feed").innerHTML = `
+        <div class="section-head">
+          <div>
+            <h1 style="font-size:1.5rem; font-weight:800;">Professional Feed</h1>
+            <p class="section-sub">Share projects, learning notes, and career advice—strictly focused on work &amp; growth</p>
+          </div>
+        </div>
+
+        <div class="layout-sidebar">
+          <div style="display:flex; flex-direction:column; gap:1.1rem;">
+            <!-- Composer -->
+            <div class="card">
+              <strong style="font-size:0.93rem; display:block; margin-bottom:0.6rem;">Share a Career Update, Project, or Insight</strong>
+              <textarea id="feed-new-text" class="textarea" rows="3" placeholder="What project did you ship, or what did you learn this week?"></textarea>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:0.75rem; gap:0.6rem; flex-wrap:wrap;">
+                <select id="feed-new-cat" class="select" style="width:auto;">
+                  <option value="Project Showcase">Project Showcase</option>
+                  <option value="Learning Update">Learning Update</option>
+                  <option value="Career Advice">Career Advice</option>
+                </select>
+                <button class="btn btn-primary btn-sm" onclick="publishFeedPost()">Publish Post</button>
+              </div>
+            </div>
+
+            <!-- Posts -->
+            ${state.feedPosts.map(p => `
+              <article class="card">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.6rem;">
+                  <div>
+                    <strong style="font-size:0.95rem;">${escapeHtml(p.author)}</strong>
+                    <div style="font-size:0.78rem; color:var(--text-light);">${escapeHtml(p.role)} • ${escapeHtml(p.time)}</div>
+                  </div>
+                  <span class="badge badge-blue">${escapeHtml(p.category)}</span>
+                </div>
+                <p style="font-size:0.9rem; color:var(--navy-soft); margin-bottom:0.85rem;">${escapeHtml(p.content)}</p>
+                <div style="display:flex; gap:0.6rem; align-items:center; padding-top:0.75rem; border-top:1px solid var(--border);">
+                  <button class="btn ${p.liked ? "btn-soft" : "btn-outline"} btn-sm" onclick="toggleFeedLike(${p.id})">
+                    👍 Helpful (${p.likes})
+                  </button>
+                  <button class="btn btn-outline btn-sm" onclick="openCommentModal(${p.id})">
+                    💬 Comment (${p.comments.length})
+                  </button>
+                </div>
+                ${p.comments.length ? `
+                  <div style="margin-top:0.75rem; display:flex; flex-direction:column; gap:0.4rem;">
+                    ${p.comments.map(c => `<div style="font-size:0.81rem; background:var(--bg-subtle); border:1px solid var(--border); padding:0.5rem 0.75rem; border-radius:9px;">${escapeHtml(c)}</div>`).join("")}
+                  </div>
+                ` : ""}
+              </article>
+            `).join("")}
+          </div>
+
+          <aside style="display:flex; flex-direction:column; gap:1.1rem;">
+            <div class="card">
+              <strong style="font-size:0.94rem; display:block; margin-bottom:0.7rem;">Companies You Can Follow</strong>
+              <div style="display:flex; flex-direction:column; gap:0.75rem;">
+                ${state.companies.map(c => `
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+                    <div style="cursor:pointer;" onclick="navigate('company', ${c.id})">
+                      <strong style="font-size:0.85rem;">${escapeHtml(c.name)}</strong>
+                      <div style="font-size:0.74rem; color:var(--text-light);">${escapeHtml(c.industry)}</div>
+                    </div>
+                    <button class="btn ${c.following ? "btn-outline" : "btn-soft"} btn-sm" onclick="toggleFollowCompany(${c.id})">
+                      ${c.following ? "Following" : "Follow"}
+                    </button>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </aside>
+        </div>
+      `;
+    }
+
+    function publishFeedPost() {
+      const content = document.getElementById("feed-new-text").value.trim();
+      if (!content) return showToast("Write a short update before publishing.");
+      const category = document.getElementById("feed-new-cat").value;
+      state.feedPosts.unshift({
+        id: Date.now(),
+        author: state.user.name,
+        role: state.user.headline.split(" • ")[0],
+        category,
+        time: "Just now",
+        content,
+        likes: 0,
+        liked: false,
+        comments: []
+      });
+      renderFeed();
+      showToast("Posted to Professional Feed.");
+    }
+
+    function toggleFeedLike(id) {
+      const p = state.feedPosts.find(x => x.id === id);
+      p.liked = !p.liked;
+      p.likes += p.liked ? 1 : -1;
+      renderFeed();
+    }
+
+    function openCommentModal(postId) {
+      const post = state.feedPosts.find(x => x.id === postId);
+      document.getElementById("modal-body").innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.1rem;">
+          <div>
+            <h3 style="font-size:1.12rem; font-weight:800;">Add a Comment</h3>
+            <p class="section-sub">Replying to ${escapeHtml(post.author)}</p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button>
+        </div>
+        <textarea id="feed-comment-input" class="textarea" rows="3" placeholder="Share a constructive note or question..."></textarea>
+        <div style="display:flex; justify-content:flex-end; gap:0.6rem; margin-top:1.1rem;">
+          <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+          <button class="btn btn-primary" onclick="submitFeedComment(${post.id})">Post Comment</button>
+        </div>
+      `;
+      document.getElementById("modal-backdrop").classList.add("open");
+    }
+
+    function submitFeedComment(postId) {
+      const text = document.getElementById("feed-comment-input").value.trim();
+      if (!text) return showToast("Please enter a comment first.");
+      const post = state.feedPosts.find(x => x.id === postId);
+      post.comments.push(`${state.user.name}: ${text}`);
+      closeModal();
+      renderFeed();
+      showToast("Comment posted.");
+    }
+
+    function toggleFollowCompany(id) {
+      const c = getCompany(id);
+      c.following = !c.following;
+      renderPage(state.currentPage);
+      showToast(c.following ? `Following ${c.name} for hiring & team updates.` : `Unfollowed ${c.name}.`);
+    }
+
+    // =========================================================================
+    // 6. MESSAGES
+    // =========================================================================
+    function renderMessages() {
+      const active = state.threads.find(t => t.id === state.activeThreadId) || state.threads[0];
+      if (active) active.unread = 0;
+
+      document.getElementById("page-messages").innerHTML = `
+        <div class="section-head">
+          <div>
+            <h1 style="font-size:1.5rem; font-weight:800;">Messages</h1>
+            <p class="section-sub">Permission-based recruiter messaging and interview scheduling—your private phone stays protected</p>
+          </div>
+        </div>
+
+        <div class="msg-shell">
+          <div class="msg-threads">
+            <div style="padding:0.9rem 1.05rem; border-bottom:1px solid var(--border); background:var(--bg); font-size:0.81rem; font-weight:700;">
+              Conversations (${state.threads.length})
+            </div>
+            ${state.threads.map(t => `
+              <button class="thread-btn ${t.id === active.id ? "active" : ""}" onclick="selectThread(${t.id})">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <strong style="font-size:0.89rem;">${escapeHtml(t.contactName)}</strong>
+                  ${t.verified ? `<span class="badge badge-green" style="font-size:0.65rem;">Verified</span>` : ""}
+                </div>
+                <div style="font-size:0.76rem; color:var(--text-muted); margin-top:0.18rem;">${escapeHtml(t.contactRole)}</div>
+                <div style="font-size:0.72rem; color:var(--blue); margin-top:0.25rem; font-weight:500;">${escapeHtml(t.permissionNote)}</div>
+              </button>
+            `).join("")}
+          </div>
+
+          <div class="msg-pane">
+            <div class="msg-header">
+              <div>
+                <strong style="font-size:0.96rem;">${escapeHtml(active.contactName)}</strong>
+                <div style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(active.contactRole)} • ${escapeHtml(active.permissionNote)}</div>
+              </div>
+              ${active.jobId ? `<button class="btn btn-soft btn-sm" onclick="scheduleInterviewInChat(${active.id})">📅 Confirm Interview Slot</button>` : ""}
+            </div>
+            <div class="msg-body" id="msg-scroll-box">
+              ${active.messages.map(m => `
+                <div class="bubble ${m.sender}">
+                  ${escapeHtml(m.text)}
+                  <span class="bubble-time">${escapeHtml(m.time)}</span>
+                </div>
+              `).join("")}
+            </div>
+            <div style="padding:0.9rem 1.1rem; border-top:1px solid var(--border); display:flex; gap:0.65rem; background:var(--bg);">
+              <input id="msg-compose-input" class="input" placeholder="Write a professional message (simulated)..." onkeydown="if(event.key==='Enter') sendMessage()">
+              <button class="btn btn-primary" onclick="sendMessage()">Send</button>
+            </div>
+          </div>
+        </div>
+      `;
+      const box = document.getElementById("msg-scroll-box");
+      if (box) box.scrollTop = box.scrollHeight;
+      updateNavBadges();
+    }
+
+    function selectThread(id) {
+      state.activeThreadId = id;
+      renderMessages();
+    }
+
+    function sendMessage() {
+      const input = document.getElementById("msg-compose-input");
+      const text = input.value.trim();
+      if (!text) return;
+      const t = state.threads.find(x => x.id === state.activeThreadId);
+      t.messages.push({ sender: "me", text, time: "Just now" });
+      input.value = "";
+      renderMessages();
+
+      setTimeout(() => {
+        t.messages.push({
+          sender: "them",
+          text: "Simulated response: Message received! We'll update your application status when the hiring team reviews.",
+          time: "Just now"
+        });
+        if (state.currentPage === "messages") renderMessages();
+      }, 650);
+    }
+
+    function scheduleInterviewInChat(threadId) {
+      const t = state.threads.find(x => x.id === threadId);
+      t.messages.push({ sender: "me", text: "Confirming 30 Nov, 4:00 PM IST for the interview session.", time: "Just now" });
+      t.messages.push({ sender: "them", text: "Simulated confirmation: Interview slot locked for 30 Nov, 4:00 PM IST. Reminder added to your Career Dashboard.", time: "Just now" });
+      const app = state.applications.find(a => a.jobId === t.jobId);
+      if (app) {
+        app.status = "Interview";
+        app.interviewDate = "30 Nov 2026, 4:00 PM IST";
+        app.lastUpdate = "Interview confirmed via Messages.";
+      }
+      renderMessages();
+      showToast("Interview slot confirmed (simulated) & Application Tracker updated.");
+    }
+
+    // =========================================================================
+    // 7. COMPANY PROFILE
+    // =========================================================================
+    function renderCompany() {
+      const comp = getCompany(state.selectedCompanyId) || state.companies[0];
+      const openRoles = state.jobs.filter(j => j.companyId === comp.id);
+
+      document.getElementById("page-company").innerHTML = `
+        <div style="margin-bottom:1.1rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.65rem;">
+          <button class="btn btn-outline btn-sm" onclick="navigate('home')">← Back to Home</button>
+          <select class="select" style="width:auto;" onchange="navigate('company', Number(this.value))">
+            ${state.companies.map(c => `<option value="${c.id}" ${c.id === comp.id ? "selected" : ""}>Switch Company: ${escapeHtml(c.name)}</option>`).join("")}
+          </select>
+        </div>
+
+        <div class="card" style="margin-bottom:1.35rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+            <div style="display:flex; gap:1.05rem; align-items:center;">
+              <div class="company-mark" style="background:${escapeHtml(comp.color)}; width:58px; height:58px; font-size:1.25rem;">${escapeHtml(comp.short)}</div>
+              <div>
+                <h1 style="font-size:1.4rem; font-weight:800;">${escapeHtml(comp.name)}</h1>
+                <p class="section-sub">${escapeHtml(comp.industry)} • HQ: ${escapeHtml(comp.hq)} • ${escapeHtml(comp.size)}</p>
+              </div>
+            </div>
+            <button class="btn ${comp.following ? "btn-outline" : "btn-primary"}" onclick="toggleFollowCompany(${comp.id})">
+              ${comp.following ? "✓ Following Company" : "+ Follow Company"}
+            </button>
+          </div>
+          <p style="font-size:0.91rem; color:var(--navy-soft); margin-top:1.05rem;">${escapeHtml(comp.overview)}</p>
+          <div style="margin-top:0.85rem; font-size:0.86rem; background:var(--bg-subtle); border:1px solid var(--border); padding:0.85rem 1rem; border-radius:12px;">
+            <strong>Team Culture &amp; Work Practices:</strong> ${escapeHtml(comp.culture)}
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h2 style="font-size:1.06rem; font-weight:700; margin-bottom:0.85rem;">Open Roles at ${escapeHtml(comp.name)} (${openRoles.length})</h2>
+            <div style="display:flex; flex-direction:column; gap:0.8rem;">
+              ${openRoles.map(j => `
+                <div style="padding:0.9rem 1rem; border:1px solid var(--border); border-radius:12px; background:var(--bg-subtle);">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+                    <strong style="font-size:0.93rem; cursor:pointer; color:var(--blue);" onclick="navigate('job-detail', ${j.id})">${escapeHtml(j.title)}</strong>
+                    <span class="badge badge-blue">${escapeHtml(j.workMode)}</span>
+                  </div>
+                  <div style="font-size:0.81rem; color:var(--text-muted); margin-top:0.3rem;">
+                    ${escapeHtml(j.location)} • ${escapeHtml(j.salary || "Salary not provided by employer")}
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 style="font-size:1.06rem; font-weight:700; margin-bottom:0.85rem;">Recent Company Updates</h2>
+            <ul style="padding-left:1.2rem; display:flex; flex-direction:column; gap:0.6rem; font-size:0.87rem; color:var(--navy-soft);">
+              ${comp.updates.map(u => `<li>${escapeHtml(u)}</li>`).join("")}
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 8. APPLICATION TRACKER
+    // =========================================================================
+    function renderTracker() {
+      const statuses = ["Applied", "Viewed", "Shortlisted", "Interview", "Rejected"];
+      const badgeClass = {
+        Applied: "badge-blue",
+        Viewed: "badge-purple",
+        Shortlisted: "badge-green",
+        Interview: "badge-amber",
+        Rejected: "badge-red"
+      };
+
+      document.getElementById("page-tracker").innerHTML = `
+        <div class="section-head">
+          <div>
+            <h1 style="font-size:1.5rem; font-weight:800;">Application Tracker</h1>
+            <p class="section-sub">Track every application clearly—click any stage pill to preview live status updates</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="navigate('jobs')">+ Browse More Jobs</button>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:1.1rem;">
+          ${state.applications.map(app => {
+            const job = getJob(app.jobId);
+            const comp = getCompany(job.companyId);
+            const activeIdx = statuses.indexOf(app.status);
+            return `
+              <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; flex-wrap:wrap;">
+                  <div style="display:flex; gap:0.85rem; align-items:center;">
+                    <div class="company-mark" style="background:${escapeHtml(comp.color)}; width:44px; height:44px;">${escapeHtml(comp.short)}</div>
+                    <div>
+                      <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
+                        <h2 style="font-size:1.06rem; font-weight:700; cursor:pointer;" onclick="navigate('job-detail', ${job.id})">${escapeHtml(job.title)}</h2>
+                        <span class="badge ${badgeClass[app.status]}">${escapeHtml(app.status)}</span>
+                      </div>
+                      <div style="font-size:0.83rem; color:var(--text-muted); margin-top:0.2rem;">
+                        ${escapeHtml(comp.name)} • Applied ${escapeHtml(app.appliedDate)} ${app.interviewDate ? `• <strong>Interview: ${escapeHtml(app.interviewDate)}</strong>` : ""}
+                      </div>
+                    </div>
+                  </div>
+                  <div style="display:flex; gap:0.5rem;">
+                    <button class="btn btn-soft btn-sm" onclick="navigate('messages')">Messages</button>
+                    <button class="btn btn-outline btn-sm" onclick="navigate('job-detail', ${job.id})">Job Details</button>
+                  </div>
+                </div>
+
+                <div class="stage-pills">
+                  ${statuses.map((st, idx) => {
+                    const isCurrent = app.status === st;
+                    const isPassed = app.status !== "Rejected" && st !== "Rejected" && idx < activeIdx;
+                    return `<button class="stage-btn ${isCurrent ? "current" : (isPassed ? "passed" : "")}" onclick="updateApplicationStatus(${app.id}, '${st}')">${isPassed ? "✓ " : ""}${escapeHtml(st)}</button>`;
+                  }).join("")}
+                </div>
+
+                <div style="font-size:0.81rem; color:var(--text-muted); margin-top:0.8rem;">
+                  <strong>Latest Update:</strong> ${escapeHtml(app.lastUpdate)}
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function updateApplicationStatus(appId, newStatus) {
+      const app = state.applications.find(a => a.id === appId);
+      const job = getJob(app.jobId);
+      app.status = newStatus;
+      app.lastUpdate = `Status changed to ${newStatus} (simulated preview).`;
+      state.notifications.unshift({
+        id: Date.now(),
+        text: `Application update: "${job.title}" is now marked ${newStatus}.`,
+        time: "Just now",
+        unread: true,
+        targetPage: "tracker"
+      });
+      renderTracker();
+      updateNavBadges();
+      showToast(`Status updated to ${newStatus}.`);
+    }
+
+    // =========================================================================
+    // 9. CAREER DASHBOARD
+    // =========================================================================
+    function renderDashboard() {
+      const savedJobs = state.jobs.filter(j => j.saved);
+      const recentJobs = state.recentlyViewedIds.map(id => getJob(id)).filter(Boolean);
+      const interviews = state.applications.filter(a => a.interviewDate);
+
+      document.getElementById("page-dashboard").innerHTML = `
+        <div class="section-head">
+          <div>
+            <h1 style="font-size:1.5rem; font-weight:800;">Personalised Career Dashboard</h1>
+            <p class="section-sub">Your weekly job-search progress, saved roles, skill growth, and upcoming reminders</p>
+          </div>
+          <span class="badge badge-blue">Weekly Digest Active</span>
+        </div>
+
+        <!-- Top Metrics -->
+        <div class="grid-4" style="margin-bottom:1.35rem;">
+          <div class="metric-card">
+            <span class="metric-label">Active Applications</span>
+            <strong class="metric-val">${state.applications.length}</strong>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Saved Jobs</span>
+            <strong class="metric-val">${savedJobs.length}</strong>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Profile Views (7d)</span>
+            <strong class="metric-val" style="color:var(--blue);">${state.user.profileViewsWeek}</strong>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Profile Completeness</span>
+            <strong class="metric-val" style="color:var(--green);">${computeProfileCompleteness()}%</strong>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:1.35rem;">
+          <!-- Saved Jobs -->
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem;">
+              <h2 style="font-size:1.04rem; font-weight:700;">Saved Jobs (${savedJobs.length})</h2>
+              <button class="btn btn-outline btn-sm" onclick="navigate('jobs')">Find More</button>
+            </div>
+            ${savedJobs.length ? savedJobs.map(j => `
+              <div style="display:flex; justify-content:space-between; align-items:center; padding:0.65rem 0; border-bottom:1px solid var(--border);">
+                <div>
+                  <strong style="font-size:0.88rem; cursor:pointer; color:var(--blue);" onclick="navigate('job-detail', ${j.id})">${escapeHtml(j.title)}</strong>
+                  <div style="font-size:0.77rem; color:var(--text-muted);">${escapeHtml(getCompany(j.companyId).name)} • ${j.deadline ? "Deadline: " + escapeHtml(j.deadline) : "Open"}</div>
+                </div>
+                <button class="btn btn-soft btn-sm" onclick="navigate('job-detail', ${j.id})">Open</button>
+              </div>
+            `).join("") : `<p class="section-sub">No saved jobs yet.</p>`}
+          </div>
+
+          <!-- Reminders & Deadlines -->
+          <div class="card">
+            <h2 style="font-size:1.04rem; font-weight:700; margin-bottom:0.8rem;">Reminders &amp; Next Steps</h2>
+            <div style="display:flex; flex-direction:column; gap:0.65rem; font-size:0.84rem;">
+              ${interviews.map(i => `
+                <div style="padding:0.75rem 0.9rem; background:var(--amber-soft); border:1px solid var(--amber-border); border-radius:11px;">
+                  📅 <strong>Interview:</strong> ${escapeHtml(getJob(i.jobId).title)} — ${escapeHtml(i.interviewDate)}
+                </div>
+              `).join("")}
+              <div style="padding:0.75rem 0.9rem; background:var(--bg-subtle); border:1px solid var(--border); border-radius:11px;">
+                ⏰ <strong>Deadline Reminder:</strong> Associate Frontend Developer at MedVantage Health closes 15 Dec 2026.
+              </div>
+              <div style="padding:0.75rem 0.9rem; background:var(--blue-soft); border:1px solid var(--blue-border); border-radius:11px;">
+                💡 <strong>Skill Suggestion:</strong> Adding <em>System Design</em> or <em>GraphQL</em> could unlock 2 senior/product UI roles.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Recently Viewed -->
+          <div class="card">
+            <h2 style="font-size:1.04rem; font-weight:700; margin-bottom:0.75rem;">Recently Viewed Jobs</h2>
+            ${recentJobs.map(j => `
+              <div style="padding:0.55rem 0; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; font-size:0.85rem;">
+                <span style="cursor:pointer; color:var(--blue); font-weight:600;" onclick="navigate('job-detail', ${j.id})">${escapeHtml(j.title)}</span>
+                <span style="color:var(--text-light);">${escapeHtml(getCompany(j.companyId).name)}</span>
+              </div>
+            `).join("")}
+          </div>
+
+          <!-- Weekly Progress Summary -->
+          <div class="card">
+            <h2 style="font-size:1.04rem; font-weight:700; margin-bottom:0.6rem;">Weekly Job-Search Summary</h2>
+            <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:0.75rem;">
+              Steady, focused progress this week—no spam alerts or noisy feeds.
+            </p>
+            <div style="font-size:0.85rem; display:flex; flex-direction:column; gap:0.45rem;">
+              <div>• <strong>2</strong> targeted applications sent (1 shortlisted)</div>
+              <div>• <strong>34</strong> verified recruiter profile views</div>
+              <div>• <strong>1</strong> portfolio post shared with engineering peers</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 10. SETTINGS & NOTIFICATIONS
+    // =========================================================================
+    function renderSettings() {
+      document.getElementById("page-settings").innerHTML = `
+        <div class="section-head">
+          <div>
+            <h1 style="font-size:1.5rem; font-weight:800;">Notifications &amp; Privacy Settings</h1>
+            <p class="section-sub">Stay informed with meaningful updates while controlling recruiter contact permissions</p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="markAllNotifsRead()">Mark All Read</button>
+        </div>
+
+        <div class="grid-2">
+          <!-- Notifications -->
+          <div class="card">
+            <h2 style="font-size:1.06rem; font-weight:700; margin-bottom:0.85rem;">Recent Notifications</h2>
+            <div style="display:flex; flex-direction:column; gap:0.65rem;">
+              ${state.notifications.map(n => `
+                <div style="padding:0.8rem 0.95rem; border-radius:11px; border:1px solid ${n.unread ? "var(--blue-border)" : "var(--border)"}; background:${n.unread ? "var(--blue-soft)" : "var(--bg-subtle)"}; cursor:pointer;" onclick="openNotification(${n.id})">
+                  <div style="font-size:0.85rem; font-weight:${n.unread ? "600" : "400"};">${escapeHtml(n.text)}</div>
+                  <div style="font-size:0.74rem; color:var(--text-light); margin-top:0.25rem;">${escapeHtml(n.time)} ${n.unread ? "• Unread" : ""}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <!-- Settings -->
+          <div class="card">
+            <h2 style="font-size:1.06rem; font-weight:700; margin-bottom:0.85rem;">Digest &amp; Communication Permissions</h2>
+            <div style="display:flex; flex-direction:column; gap:0.95rem; font-size:0.87rem;">
+              <label style="display:flex; justify-content:space-between; align-items:center; cursor:pointer;">
+                <span>Weekly Personalised Job Digest (1 email/week)</span>
+                <input type="checkbox" ${state.settings.weeklyDigest ? "checked" : ""} onchange="toggleSetting('weeklyDigest')">
+              </label>
+              <label style="display:flex; justify-content:space-between; align-items:center; cursor:pointer;">
+                <span>New Jobs Matching Saved Searches</span>
+                <input type="checkbox" ${state.settings.savedSearchAlerts ? "checked" : ""} onchange="toggleSetting('savedSearchAlerts')">
+              </label>
+              <label style="display:flex; justify-content:space-between; align-items:center; cursor:pointer;">
+                <span>Recruiter Profile View &amp; Shortlist Alerts</span>
+                <input type="checkbox" ${state.settings.recruiterUpdates ? "checked" : ""} onchange="toggleSetting('recruiterUpdates')">
+              </label>
+              <label style="display:flex; justify-content:space-between; align-items:center; cursor:pointer;">
+                <span>Allow Verified Recruiters to Message Me</span>
+                <input type="checkbox" ${state.settings.allowDirectRecruiterMsg ? "checked" : ""} onchange="toggleSetting('allowDirectRecruiterMsg')">
+              </label>
+              <label style="display:flex; justify-content:space-between; align-items:center; cursor:pointer;">
+                <span>Keep Private Phone Number Hidden by Default</span>
+                <input type="checkbox" ${state.settings.hidePrivatePhone ? "checked" : ""} onchange="toggleSetting('hidePrivatePhone')">
+              </label>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openNotification(id) {
+      const n = state.notifications.find(x => x.id === id);
+      n.unread = false;
+      navigate(n.targetPage);
+    }
+
+    function markAllNotifsRead() {
+      state.notifications.forEach(n => n.unread = false);
+      renderSettings();
+      updateNavBadges();
+      showToast("All notifications marked as read.");
+    }
+
+    function toggleSetting(key) {
+      state.settings[key] = !state.settings[key];
+      showToast("Preference saved.");
+    }
+
+    // Initialize App
+    renderHome();
+    updateNavBadges();
+  </script>
+</body>
+</html>
