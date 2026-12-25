@@ -1,0 +1,85 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#hero-section">Hero section</a>
+            <a href="#main">Main</a>
+            <a href="#footer">footer</a>
+
+        </nav>
+    </header>
+    <main>
+        <img src="https://static.wixstatic.com/media/794122_2d1c95a84bc7470ea98c1ff913b0fcda~mv2.jpeg/v1/fill/w_568,h_710,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/794122_2d1c95a84bc7470ea98c1ff913b0fcda~mv2.jpeg" alt="">
+        <img src="https://www.bollywoodhungama.com/wp-content/uploads/2025/07/Rashmika-Mandanna-Style-Book.jpg" id="mycrush" height="650px">
+        Lorem ipsum dolor sipit, sed quis.
+    </main>
+    <footer>
+        &copy;Made with love & efford GAlegaveShivam
+    </footer>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice</title>
+    <!-- Links this HTML file to your external CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#hero-section">Hero section</a>
+            <a href="#main">Main</a>
+            <a href="#footer">Footer</a>
+        </nav>
+    </header>
+
+    <!-- Added id="main" so the nav link jumps here properly -->
+    <main id="main">
+        <!-- Wrapper div so Flexbox only affects the two images, not the text below -->
+        <div class="image-row">
+            <img 
+                src="https://static.wixstatic.com/media/794122_2d1c95a84bc7470ea98c1ff913b0fcda~mv2.jpeg/v1/fill/w_568,h_710,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/794122_2d1c95a84bc7470ea98c1ff913b0fcda~mv2.jpeg" 
+                alt="First image"
+            >
+            
+            <!-- Removed height="650px" from HTML so CSS controls sizing cleanly -->
+            <img 
+                src="https://www.bollywoodhungama.com/wp-content/uploads/2025/07/Rashmika-Mandanna-Style-Book.jpg" 
+                id="mycrush" 
+                alt="Second image"
+            >
+            <img src="https://imgs.search.brave.com/_3LjGvIOgf8IN1wztdyEcYgR0t9BKaerBHyKFV3aiVg/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90aG91/c2lmLmluL3dwLWNv/bnRlbnQvdXBsb2Fk/cy8yMDI1LzA2L1dh/bWlxYS1HYWJiaS0z/LmpwZw" alt="">
+
+            <img src="https://imgs.search.brave.com/aMS46fh_8HjhPX_NEaBuxpMn4Rte-EBKqH2mgU3wNX0/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/c3VyeWFuZm0uaW4v/d3AtY29udGVudC91/cGxvYWRzLzIwMjUv/MDUvS2F5YWR1LUxv/aGFyLTItODE5eDEw/MjQuanBn" alt="">
+            <!-- <img src="https://imgs.search.brave.com/Fp4Ma9MeIR9xgua23Yxx1zH-P_kAyY_YnJlmCGT7bxg/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pLnBp/bmltZy5jb20vb3Jp/Z2luYWxzL2ExL2Nk/LzUwL2ExY2Q1MDc5/OTQ4NDA0YjM1MTdm/ZDUwNGQ3MWFjNzg3/LmpwZw" alt=""> -->
+             <img src="https://gallery.123telugu.com/content/slideshows/2026/1/Shraddha-Kapoor02/images/Shraddha%20Kapoor%20(2).jpg" alt="">
+
+            <img src="https://imgs.search.brave.com/Jaqo4wXbzGfbbCEyaeKdr2EMIsa3AVgXIMD-JZMg69k/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pLnBp/bmltZy5jb20vb3Jp/Z2luYWxzLzYzL2Fl/LzIwLzYzYWUyMDc4/NmE1ODFkYzZjZjI2/ZTlkNjA5M2Y1ZTBk/LmpwZw" alt="">
+
+            <img src="https://imgs.search.brave.com/Dd2tASKQ-tsH7tT_WjBFxIgGN0g09nAXZXOJxuZ8RwA/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tcnVu/YWx0aGFrdXIuaW4v/bXQ1LmpwZw" alt="">
+
+            <img src="https://imgs.search.brave.com/KQI3SaH80GggBNr9jpmMPuBap2jTDdKKiyEGsRbrUH4/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/c3VyeWFuZm0uaW4v/d3AtY29udGVudC91/cGxvYWRzLzIwMjIv/MDYvUG9vamEtSGVn/ZGUtMTMuanBn" alt="">
+            <img src="https://imgs.search.brave.com/XynNP_emv9uxHbRTcclJD71iVud0QS4HA9hYzMs0Iv0/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9hc3Nl/dHMudm9ndWUuaW4v/cGhvdG9zLzY5OWM1/ZDc5MzAxYjIxODk2/M2Y5NTgyMC9tYXN0/ZXIvd18xNjAwLGNf/bGltaXQvVk8wMzI2/X0NvdmVyc3Rvcnk0/LmpwZw" alt="">
+
+        </div>
+
+        <!-- Wrapped plain text in a <p> tag for proper structure and spacing -->
+        <p>Lorem ipsum dolor sipit, sed quis.</p>
+    </main>
+
+    <!-- Added id="footer" so the nav link jumps here properly -->
+    <footer id="footer">
+        &copy; Made with love &amp; effort GAlegaveShivam
+    </footer>
+</body>
+</html>

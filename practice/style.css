@@ -1,0 +1,90 @@
+/* *{ */
+/* 
+    background-image: url(https://static.wixstatic.com/media/794122_2d1c95a84bc7470ea98c1ff913b0fcda~mv2.jpeg/v1/fill/w_568,h_710,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/794122_2d1c95a84bc7470ea98c1ff913b0fcda~mv2.jpeg);
+    background-size: cover;
+} */
+/* body {
+    
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    font-size: 175%;
+    background-image: url(https://www.bollywoodhungama.com/wp-content/uploads/2025/07/Rashmika-Mandanna-Style-Book.jpg);
+   
+    background-size: 85%;
+    background-position: top;
+    background-repeat: no-repeat;
+    padding: 10px;
+
+}
+#mycrush {
+    align-items: left;
+    float: left;
+    margin-right:16px ;
+}
+header {
+    background-color: blueviolet;
+    display: flex;
+    align-items: center;
+}
+main{
+
+    font-style: italic;
+} */
+
+/* Global styles for the entire page */
+body {
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    font-size: 175%;
+    
+    /* Background image settings */
+    /* background-image: url(https://www.bollywoodhungama.com/wp-content/uploads/2025/07/Rashmika-Mandanna-Style-Book.jpg); */
+    background-size: 85%;        /* Scales image to 85% of the screen width */
+    background-position: top;    /* Anchors image to the top center */
+    background-repeat: no-repeat;/* Prevents the background from tiling */
+    
+    padding: 10px;
+    margin: 0;                   /* Removes default browser edge gap */
+}
+
+/* Header navigation bar */
+header {
+    background-color: blueviolet;
+    display: flex;               /* Flex layout for clean vertical centering */
+    align-items: center;         /* Vertically centers the nav links */
+    padding: 12px 16px;          /* Gives breathing room inside the header */
+    margin-bottom: 20px;         /* Adds space between header and main content */
+}
+
+/* Spaces out the links inside the nav bar */
+header nav a {
+    color: white;
+    text-decoration: none;
+    margin-right: 16px;
+}
+
+/* Main content area */
+main {
+    font-style: italic;
+}
+
+/* Container that puts the two images side by side */
+.image-row {
+    display: flex;               /* Lines up direct children (the 2 images) horizontally */
+    gap: 16px;                   /* Clean, equal space between the two images */
+    justify-content: center;     /* Horizontally centers the pair on the page */
+    align-items: stretch;        /* Keeps both images aligned to the same top/bottom edge */
+    flex-wrap: wrap;             /* Stacks images vertically on narrow mobile screens */
+}
+
+/* Sizing rules applied to both images inside .image-row */
+.image-row img {
+    width: 48%;                  /* Each takes slightly under half the container width */
+    max-width: 450px;            /* Caps width so images don't get huge on large monitors */
+    height: 550px;               /* Forces both images to have the exact same height */
+    object-fit: cover;           /* Crops neatly instead of stretching or squishing */
+    border-radius: 8px;          /* Slightly rounded corners */
+}
+
+/* Specific styles for #mycrush (float and align-items removed) */
+#mycrush {
+    /* You can add unique styles for this specific image here if needed */
+}

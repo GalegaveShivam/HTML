@@ -1,0 +1,253 @@
+/* =========================================
+   1. CSS VARIABLES (Design Tokens)
+   Store reusable colors & sizes in one place
+   ========================================= */
+:root { /* :root targets the entire document (<html>) */
+    --bg-dark: #0f172a; /* Main dark navy background color */
+    --bg-card: #1e293b; /* Slightly lighter slate color for cards */
+    --text-main: #f8fafc; /* Bright off-white color for main text */
+    --text-muted: #94a3b8; /* Softer gray-blue for secondary text */
+    --accent: #ffd166; /* Warm yellow highlight color */
+    --accent-hover: #f4be41; /* Slightly darker yellow for hover states */
+    --radius: 12px; /* Reusable rounded corner size */
+} /* Closes :root */
+
+/* =========================================
+   2. GLOBAL RESET & BASE STYLES
+   Removes weird browser defaults
+   ========================================= */
+* { /* Selects every single element on the page */
+    margin: 0; /* Removes default outer spacing */
+    padding: 0; /* Removes default inner spacing */
+    box-sizing: border-box; /* Includes padding & border inside element width/height */
+} /* Closes universal reset */
+
+html { /* Selects the root html element */
+    scroll-behavior: smooth; /* Makes #anchor links glide smoothly instead of jumping */
+} /* Closes html */
+
+body { /* Selects the visible page body */
+    font-family: system-ui, -apple-system, sans-serif; /* Uses clean modern system fonts */
+    background-color: var(--bg-dark); /* Applies our dark background variable */
+    color: var(--text-main); /* Sets default text color for the whole page */
+    line-height: 1.6; /* Adds comfortable vertical space between lines of text */
+    min-height: 100vh; /* Ensures body is at least as tall as the screen */
+    display: flex; /* Turns body into a flex container */
+    flex-direction: column; /* Stacks header, main, and footer vertically */
+} /* Closes body */
+
+main { /* Selects the main content area */
+    flex: 1; /* Lets main expand to push the footer to the bottom of the screen */
+} /* Closes main */
+
+/* =========================================
+   3. STICKY NAVBAR (Flexbox + Positioning)
+   ========================================= */
+.site-header { /* Targets <header class="site-header"> */
+    position: sticky; /* Keeps header stuck at the top while scrolling */
+    top: 0; /* Sticks it at 0px from the top edge */
+    z-index: 100; /* Keeps header layered above scrolling cards */
+    background-color: rgba(15, 23, 42, 0.9); /* Dark navy at 90% opacity */
+    backdrop-filter: blur(8px); /* Adds frosted-glass blur behind the navbar */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Subtle bottom divider line */
+} /* Closes .site-header */
+
+.navbar { /* Targets <nav class="navbar"> */
+    max-width: 1100px; /* Stops content from stretching too wide on huge monitors */
+    margin: 0 auto; /* Centers the navbar horizontally inside the header */
+    padding: 16px 24px; /* 16px top/bottom, 24px left/right inner spacing */
+    display: flex; /* Aligns logo and nav-links in a single horizontal row */
+    justify-content: space-between; /* Pushes logo to the left and links to the right */
+    align-items: center; /* Centers them vertically along the same line */
+} /* Closes .navbar */
+
+.logo { /* Targets the brand text div */
+    font-size: 1.4rem; /* Scales font size relative to root (1.4 * 16px = 22.4px) */
+    font-weight: 700; /* Makes the logo text bold */
+    color: var(--accent); /* Uses our yellow accent color */
+} /* Closes .logo */
+
+.nav-links { /* Targets the <ul> containing the links */
+    list-style: none; /* Removes default bullet points */
+    display: flex; /* Places the <li> links side by side */
+    gap: 24px; /* Adds 24px spacing between each link */
+} /* Closes .nav-links */
+
+.nav-links a { /* Targets every <a> tag inside .nav-links */
+    color: var(--text-main); /* Sets link text to off-white */
+    text-decoration: none; /* Removes the default blue underline */
+    font-weight: 500; /* Medium font weight */
+    transition: color 0.2s ease; /* Smoothly animates color changes over 0.2 seconds */
+} /* Closes .nav-links a */
+
+.nav-links a:hover { /* Triggers when the mouse hovers over a nav link */
+    color: var(--accent); /* Changes link color to yellow on hover */
+} /* Closes hover rule */
+
+/* =========================================
+   4. HERO SECTION (Centering + Background)
+   ========================================= */
+.hero { /* Targets the top welcome banner */
+    min-height: 75vh; /* Takes up 75% of the viewport height */
+    display: flex; /* Turns hero into a flex container */
+    justify-content: center; /* Centers child horizontally */
+    align-items: center; /* Centers child vertically */
+    text-align: center; /* Centers all text inside */
+    padding: 40px 24px; /* Breathing room on small screens */
+    background: radial-gradient(circle at top, #1e3a8a 0%, var(--bg-dark) 70%); /* Subtle glowing blue gradient */
+} /* Closes .hero */
+
+.hero-content { /* Targets the inner wrapper of the hero */
+    max-width: 650px; /* Keeps headline & paragraph easy to read */
+} /* Closes .hero-content */
+
+.hero h1 { /* Targets the main headline inside hero */
+    font-size: 3rem; /* Large impactful title (48px) */
+    line-height: 1.15; /* Tighter line spacing looks better on big headings */
+    margin-bottom: 16px; /* Space below the headline */
+} /* Closes .hero h1 */
+
+.hero p { /* Targets the hero subtitle paragraph */
+    font-size: 1.15rem; /* Slightly larger than normal body text */
+    color: var(--text-muted); /* Uses softer gray-blue color for hierarchy */
+    margin-bottom: 28px; /* Space before the button */
+} /* Closes .hero p */
+
+/* =========================================
+   5. BUTTONS (Box Model + Hover Lift)
+   ========================================= */
+.btn-primary, .btn-secondary { /* Shares base styles across both button types */
+    display: inline-block; /* Lets links accept top/bottom padding like boxes */
+    padding: 12px 28px; /* Vertical and horizontal padding inside button */
+    border-radius: 8px; /* Rounded button corners */
+    text-decoration: none; /* Removes underline from the <a> tag */
+    font-weight: 700; /* Bold button label */
+    transition: transform 0.2s ease, background-color 0.2s ease; /* Smooth lift & color transition */
+} /* Closes shared button rule */
+
+.btn-primary { /* Primary yellow button */
+    background-color: var(--accent); /* Solid yellow background */
+    color: #0f172a; /* Dark text for strong contrast on yellow */
+} /* Closes .btn-primary */
+
+.btn-primary:hover { /* Hover state for primary button */
+    background-color: var(--accent-hover); /* Slightly deeper yellow */
+    transform: translateY(-2px); /* Nudges button up by 2px */
+} /* Closes .btn-primary:hover */
+
+.btn-secondary { /* Secondary outlined button */
+    border: 2px solid var(--accent); /* Yellow outline with no fill */
+    color: var(--accent); /* Yellow text */
+} /* Closes .btn-secondary */
+
+.btn-secondary:hover { /* Hover state for secondary button */
+    background-color: var(--accent); /* Fills button with yellow on hover */
+    color: #0f172a; /* Switches text to dark navy */
+} /* Closes .btn-secondary:hover */
+
+/* =========================================
+   6. IDEAS SECTION (Responsive CSS Grid)
+   ========================================= */
+.ideas-section { /* Targets the cards section */
+    max-width: 1100px; /* Matches navbar width for visual alignment */
+    margin: 0 auto; /* Centers section horizontally */
+    padding: 72px 24px; /* Generous vertical spacing above and below */
+} /* Closes .ideas-section */
+
+.section-title { /* Targets the "Top Timepass Ideas" heading */
+    text-align: center; /* Centers heading text */
+    font-size: 2rem; /* 32px heading */
+    margin-bottom: 40px; /* Space between heading and card grid */
+} /* Closes .section-title */
+
+.card-grid { /* Targets the grid wrapper */
+    display: grid; /* Enables CSS Grid layout */
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); /* Auto-fits as many 240px+ columns as fit per row */
+    gap: 24px; /* Even 24px space between all rows and columns */
+} /* Closes .card-grid */
+
+.card { /* Targets each individual idea card */
+    background-color: var(--bg-card); /* Slate card surface color */
+    padding: 24px; /* Inner spacing around card text */
+    border-radius: var(--radius); /* Uses reusable 12px border radius */
+    border: 1px solid rgba(255, 255, 255, 0.08); /* Very subtle card border */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25); /* Adds soft depth under each card */
+    transition: transform 0.25s ease, border-color 0.25s ease; /* Smooth hover animation */
+} /* Closes .card */
+
+.card:hover { /* Hover effect on cards */
+    transform: translateY(-6px); /* Lifts card upward on hover */
+    border-color: var(--accent); /* Highlights border in yellow */
+} /* Closes .card:hover */
+
+.badge { /* Targets the small category tag inside each card */
+    display: inline-block; /* Allows padding around the tag text */
+    background-color: rgba(255, 209, 102, 0.15); /* Translucent yellow pill background */
+    color: var(--accent); /* Bright yellow text */
+    font-size: 0.75rem; /* Small 12px label */
+    font-weight: 700; /* Bold text */
+    padding: 4px 10px; /* Tight pill padding */
+    border-radius: 999px; /* Fully rounded pill shape */
+    margin-bottom: 12px; /* Space below badge */
+    text-transform: uppercase; /* Converts text to ALL CAPS */
+    letter-spacing: 0.5px; /* Slightly spreads out capital letters */
+} /* Closes .badge */
+
+.card h3 { /* Targets the card title */
+    font-size: 1.25rem; /* 20px title */
+    margin-bottom: 8px; /* Small space above description */
+} /* Closes .card h3 */
+
+.card p { /* Targets the card description */
+    color: var(--text-muted); /* Muted gray-blue for visual contrast */
+    font-size: 0.95rem; /* Slightly smaller body text */
+} /* Closes .card p */
+
+/* =========================================
+   7. BOTTOM CTA & FOOTER
+   ========================================= */
+.bored-section { /* Targets the "Still Bored?" section */
+    padding: 0 24px 72px; /* Padding left, right, and bottom */
+} /* Closes .bored-section */
+
+.bored-box { /* Targets the centered call-to-action card */
+    max-width: 750px; /* Limits width so it feels like a focused banner */
+    margin: 0 auto; /* Centers the box horizontally */
+    background-color: var(--bg-card); /* Matches card background */
+    padding: 40px 24px; /* Spacious inner padding */
+    border-radius: var(--radius); /* 12px rounded corners */
+    text-align: center; /* Centers heading, text, and button */
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Subtle outline */
+} /* Closes .bored-box */
+
+.bored-box h2 { /* Heading inside bottom box */
+    margin-bottom: 12px; /* Space below heading */
+} /* Closes .bored-box h2 */
+
+.bored-box p { /* Paragraph inside bottom box */
+    color: var(--text-muted); /* Muted text */
+    margin-bottom: 24px; /* Space before button */
+} /* Closes .bored-box p */
+
+.site-footer { /* Targets the page footer */
+    text-align: center; /* Centers copyright line */
+    padding: 24px; /* Padding around footer text */
+    color: var(--text-muted); /* Muted color */
+    font-size: 0.9rem; /* Slightly smaller footer text */
+    border-top: 1px solid rgba(255, 255, 255, 0.08); /* Thin divider line above footer */
+} /* Closes .site-footer */
+
+/* =========================================
+   8. MEDIA QUERY (Mobile Responsiveness)
+   Applies only on screens 600px wide or smaller
+   ========================================= */
+@media (max-width: 600px) { /* Starts mobile breakpoint */
+    .navbar { /* Adjusts navbar on phones */
+        flex-direction: column; /* Stacks logo above links instead of side-by-side */
+        gap: 12px; /* Adds vertical space between logo and links */
+    } /* Closes mobile .navbar */
+
+    .hero h1 { /* Adjusts hero headline size on phones */
+        font-size: 2.2rem; /* Shrinks title so it fits comfortably on narrow screens */
+    } /* Closes mobile .hero h1 */
+} /* Closes media query */

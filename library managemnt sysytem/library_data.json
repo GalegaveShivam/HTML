@@ -1,0 +1,16 @@
+[
+    {
+        "book_id": 1,
+        "title": "Lilly Cha naura Sarthak",
+        "author": "Shivam",
+        "price": 999.0,
+        "is_borrowed": false
+    },
+    {
+        "book_id": 2,
+        "title": "Sarthiak survial",
+        "author": "Lily",
+        "price": 9999.0,
+        "is_borrowed": false
+    }
+]

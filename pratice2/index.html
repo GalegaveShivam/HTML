@@ -1,0 +1,78 @@
+<!DOCTYPE html> <!-- Declares this document uses modern HTML5 -->
+<html lang="en"> <!-- Root element; sets the page language to English -->
+<head> <!-- Container for metadata (not visible on the page) -->
+    <meta charset="UTF-8"> <!-- Supports all characters, symbols, and emojis -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Makes layout scale properly on phones -->
+    <title>Timepass ki Dikkun</title> <!-- Text shown on the browser tab -->
+    <link rel="stylesheet" href="style.css"> <!-- Links our external CSS file -->
+</head> <!-- Closes the head section -->
+<body> <!-- Everything visible on the webpage goes inside body -->
+
+    <header class="site-header"> <!-- Semantic wrapper for the top bar -->
+        <nav class="navbar"> <!-- Navigation container -->
+            <div class="logo">Timepass ki Dikkun</div> <!-- Brand/site title on the left -->
+            <ul class="nav-links"> <!-- Unordered list holding our nav links -->
+                <li><a href="#home">Home</a></li> <!-- Link that jumps to id="home" -->
+                <li><a href="#ideas">Ideas</a></li> <!-- Link that jumps to id="ideas" -->
+                <li><a href="#still-bored">Still Bored</a></li> <!-- Link that jumps to id="still-bored" -->
+            </ul> <!-- Closes nav links list -->
+        </nav> <!-- Closes navbar -->
+    </header> <!-- Closes header -->
+
+    <main> <!-- Semantic container for the page's main content -->
+
+        <section id="home" class="hero"> <!-- Full-width welcome banner section -->
+            <div class="hero-content"> <!-- Wrapper to center and limit text width -->
+                <h1>Bored? You're in the Right Place.</h1> <!-- Main page heading (one per page) -->
+                <p>Quick, chaotic, and actually fun ways to kill time without doomscrolling.</p> <!-- Supporting subtitle -->
+                <a href="#ideas" class="btn-primary">Explore Ideas</a> <!-- Link styled to look like a button -->
+            </div> <!-- Closes hero-content -->
+        </section> <!-- Closes hero section -->
+
+        <section id="ideas" class="ideas-section"> <!-- Section holding the card grid -->
+            <h2 class="section-title">Top Timepass Ideas</h2> <!-- Section heading -->
+            <div class="card-grid"> <!-- CSS Grid container for the cards -->
+
+                <article class="card"> <!-- Independent card item 1 -->
+                    <span class="badge">Quick</span> <!-- Small category pill tag -->
+                    <h3>Build a Weird Mini-App</h3> <!-- Card heading -->
+                    <p>Code a useless button that insults you or generates random snack combos.</p> <!-- Card description -->
+                </article> <!-- Closes card 1 -->
+
+                <article class="card"> <!-- Independent card item 2 -->
+                    <span class="badge">Creative</span> <!-- Small category pill tag -->
+                    <h3>Redesign a Bad Website</h3> <!-- Card heading -->
+                    <p>Pick an ugly old site and rebuild its navbar and hero section in CSS.</p> <!-- Card description -->
+                </article> <!-- Closes card 2 -->
+
+                <article class="card"> <!-- Independent card item 3 -->
+                    <span class="badge">Chill</span> <!-- Small category pill tag -->
+                    <h3>Wiki Rabbit Hole</h3> <!-- Card heading -->
+                    <p>Start at a random article and try reaching "Black Hole" in 5 clicks.</p> <!-- Card description -->
+                </article> <!-- Closes card 3 -->
+
+                <article class="card"> <!-- Independent card item 4 -->
+                    <span class="badge">Brain</span> <!-- Small category pill tag -->
+                    <h3>Solve One Easy Problem</h3> <!-- Card heading -->
+                    <p>Warm up with a 10-minute logic puzzle to keep the gears turning.</p> <!-- Card description -->
+                </article> <!-- Closes card 4 -->
+
+            </div> <!-- Closes card-grid -->
+        </section> <!-- Closes ideas-section -->
+
+        <section id="still-bored" class="bored-section"> <!-- Call-to-action bottom section -->
+            <div class="bored-box"> <!-- Highlighted card-style box -->
+                <h2>Still Bored?</h2> <!-- Heading -->
+                <p>Close this tab, grab a glass of water, and go build something cool.</p> <!-- Message -->
+                <a href="#home" class="btn-secondary">Back to Top</a> <!-- Button linking back to top -->
+            </div> <!-- Closes bored-box -->
+        </section> <!-- Closes bored-section -->
+
+    </main> <!-- Closes main content -->
+
+    <footer class="site-footer"> <!-- Semantic bottom footer -->
+        <p>&copy; 2026 Timepass ki Dikkun. Built to learn CSS.</p> <!-- Footer copyright text -->
+    </footer> <!-- Closes footer -->
+
+</body> <!-- Closes body -->
+</html> <!-- Closes html document -->
